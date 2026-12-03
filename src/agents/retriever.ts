@@ -25,22 +25,21 @@ export async function runRetriever(
   lang: "id" | "en",
 ): Promise<{ results: SearchResult[]; queries: string[] }> {
   const queries = queryVariants(claim, lang);
+  // Parallel (day 2): the 3 query variants are independent; TinyFish search
+  // is a fast lane (~1-2s each) and sequential calls wasted ~2/3 of the
+  // step time. Order is preserved (variant 1 first) for stable top-10.
+  const batches = await Promise.all(
+    queries.map((q) => tinyfishSearch(q).catch((): SearchResult[] => [])),
+  );
   const seen = new Set<string>();
   const results: SearchResult[] = [];
-  // Sequential on purpose: TinyFish is a shared free lane, keep it gentle.
-  for (const q of queries) {
-    try {
-      const batch = await tinyfishSearch(q);
-      for (const r of batch) {
-        const key = r.url.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "");
-        if (!seen.has(key)) {
-          seen.add(key);
-          results.push(r);
-        }
+  for (const batch of batches) {
+    for (const r of batch) {
+      const key = r.url.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "");
+      if (!seen.has(key)) {
+        seen.add(key);
+        results.push(r);
       }
-    } catch {
-      // One failed query variant must not kill the job; try the next one.
-      continue;
     }
     if (results.length >= 10) break;
   }

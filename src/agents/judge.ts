@@ -5,8 +5,17 @@
 //   2. the orchestrator's code filter drops any claim whose evidence ids do
 //      not resolve to real Evidence (see orchestrator.ts).
 // A verdict with zero grounded claims becomes BELUM TERBUKTI.
+//
+// Day 2: one robustness fix, no prompt/logic change. Baseline re-run
+// 4 Des showed a real failure mode: the Judge returned verdict SALAH with
+// an EMPTY claims array (4.4s call — a fast fallback lane), so the
+// grounding filter voided a correct verdict and the job came out
+// BELUM TERBUKTI. A verdict without any structured claim is degenerate
+// output, so the Judge now re-asks once in that case only; the retry
+// replaces the first result only if it carries >= 1 claim. The grounding
+// filter still applies to whatever is returned.
 
-import { callModel, extractJson } from "../models";
+import { callModel, extractJson, type Lane } from "../models";
 import type { Evidence, JudgeOutput, SkepticOutput, VerdictLabel } from "../types";
 
 const SYSTEM_ID =
@@ -37,12 +46,44 @@ function normalizeVerdict(v: string): VerdictLabel {
   return "BELUM TERBUKTI";
 }
 
+interface RawJudge {
+  verdict?: string; confidence?: number; reasoning?: string;
+  claims?: Array<{ text?: string; verdict?: string; evidenceIds?: string[] }>;
+  droppedClaims?: string[];
+}
+
+async function callJudgeOnce(
+  system: string,
+  prompt: string,
+): Promise<{ parsed: RawJudge; lane: Lane }> {
+  const res = await callModel(
+    ["tokenlab", "cohere", "upstage"],
+    system,
+    prompt, 1024, 0.1,
+  );
+  return { parsed: extractJson<RawJudge>(res.text), lane: res.lane };
+}
+
+function toJudgeOutput(parsed: RawJudge): JudgeOutput {
+  return {
+    verdict: normalizeVerdict(parsed.verdict ?? "BELUM TERBUKTI"),
+    confidence: Math.max(0, Math.min(1, Number(parsed.confidence ?? 0.5) || 0.5)),
+    reasoning: parsed.reasoning ?? "",
+    claims: (parsed.claims ?? []).map((c) => ({
+      text: c.text ?? "",
+      verdict: normalizeVerdict(c.verdict ?? "BELUM TERBUKTI"),
+      evidenceIds: c.evidenceIds ?? [],
+    })).filter((c) => c.text),
+    droppedClaims: parsed.droppedClaims ?? [],
+  };
+}
+
 export async function runJudge(
   claim: string,
   evidence: Evidence[],
   skeptic: SkepticOutput,
   lang: "id" | "en",
-): Promise<JudgeOutput> {
+): Promise<JudgeOutput & { lane: Lane; retried: boolean }> {
   const evText = evidence.length === 0
     ? "(tidak ada bukti yang ditemukan)"
     : evidence.map((e) => `[${e.id}] ${e.title} — ${e.url}\nKutipan: "${e.quote}"`).join("\n\n");
@@ -56,25 +97,23 @@ export async function runJudge(
 
   const prompt =
     `Klaim: ${claim}\n\nBukti:\n${evText}\n\nSerangan Skeptic:\n${skText}\n\nBeri verdict.`;
-  const res = await callModel(
-    ["tokenlab", "cohere", "upstage"],
-    lang === "id" ? SYSTEM_ID : SYSTEM_EN,
-    prompt, 1024, 0.1,
-  );
-  const parsed = extractJson<{
-    verdict?: string; confidence?: number; reasoning?: string;
-    claims?: Array<{ text?: string; verdict?: string; evidenceIds?: string[] }>;
-    droppedClaims?: string[];
-  }>(res.text);
-  return {
-    verdict: normalizeVerdict(parsed.verdict ?? "BELUM TERBUKTI"),
-    confidence: Math.max(0, Math.min(1, Number(parsed.confidence ?? 0.5) || 0.5)),
-    reasoning: parsed.reasoning ?? "",
-    claims: (parsed.claims ?? []).map((c) => ({
-      text: c.text ?? "",
-      verdict: normalizeVerdict(c.verdict ?? "BELUM TERBUKTI"),
-      evidenceIds: c.evidenceIds ?? [],
-    })).filter((c) => c.text),
-    droppedClaims: parsed.droppedClaims ?? [],
-  };
+  const system = lang === "id" ? SYSTEM_ID : SYSTEM_EN;
+  const first = await callJudgeOnce(system, prompt);
+  let parsed = first.parsed;
+  let lane = first.lane;
+  let retried = false;
+  // Degenerate output only: a decisive verdict with zero structured claims
+  // cannot survive the grounding filter (it becomes BELUM TERBUKTI even
+  // when the reasoning itself argues the opposite). Re-ask once; keep the
+  // retry only if it actually carries claims.
+  if (normalizeVerdict(parsed.verdict ?? "BELUM TERBUKTI") !== "BELUM TERBUKTI"
+    && (parsed.claims ?? []).length === 0) {
+    retried = true;
+    const second = await callJudgeOnce(system, prompt);
+    if ((second.parsed.claims ?? []).length > 0) {
+      parsed = second.parsed;
+      lane = second.lane;
+    }
+  }
+  return { ...toJudgeOutput(parsed), lane, retried };
 }

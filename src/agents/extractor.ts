@@ -11,6 +11,20 @@ import type { Evidence, SearchResult } from "../types";
 
 const MAX_FETCH_URLS = 4;
 const MAX_TEXT_CHARS = 6000;
+/** One extraction call may not hold the whole step hostage: TokenLab
+ *  stalls to ~70s under load (day 2, Jakarta run). Past 30s the call is
+ *  abandoned and the assembly below falls back to a trimmed passage —
+ *  the same fallback as a failed extraction, so verdict logic is
+ *  untouched. The orphaned helper process exits on its own. */
+const EXTRACT_TIMEOUT_MS = 30_000;
+
+function withTimeout<T>(p: Promise<T>, ms: number): Promise<T> {
+  return Promise.race([
+    p,
+    new Promise<T>((_, reject) =>
+      setTimeout(() => reject(new Error("extraction timeout")), ms)),
+  ]);
+}
 
 function cleanText(text: string): string {
   return text
@@ -29,7 +43,7 @@ async function extractQuotesFromText(
   claim: string,
   title: string,
   text: string,
-): Promise<ExtractedQuote[]> {
+): Promise<{ quotes: ExtractedQuote[]; lane: string }> {
   const system =
     "Kamu adalah Extractor SAKSI. Dari teks artikel, kutip kalimat-kalimat VERBATIM " +
     "(salin persis, jangan parafrase) yang relevan untuk memeriksa klaim. " +
@@ -40,23 +54,56 @@ async function extractQuotesFromText(
     `Klaim: ${claim}\nJudul artikel: ${title}\n\nTeks artikel (dipotong):\n${text.slice(0, MAX_TEXT_CHARS)}`;
   const res = await callModel(["tokenlab", "cohere", "upstage"], system, prompt, 512, 0.1);
   const parsed = extractJson<{ quotes?: ExtractedQuote[] }>(res.text);
-  return (parsed.quotes ?? [])
-    .filter((q) => q.quote && q.quote.trim().length > 20)
-    .slice(0, 3);
+  return {
+    lane: res.lane,
+    quotes: (parsed.quotes ?? [])
+      .filter((q) => q.quote && q.quote.trim().length > 20)
+      .slice(0, 3),
+  };
 }
 
 export async function runExtractor(
   claim: string,
   results: SearchResult[],
-): Promise<{ evidence: Evidence[]; fetched: number; blocked: number; snippetFallback: number }> {
+): Promise<{ evidence: Evidence[]; fetched: number; blocked: number; snippetFallback: number; lanes: string[] }> {
   const evidence: Evidence[] = [];
   let fetched = 0;
   let blocked = 0;
   let snippetFallback = 0;
+  const lanes = new Set<string>();
 
   const top = results.slice(0, MAX_FETCH_URLS);
   const fetchedResults = await tinyfishFetch(top.map((r) => r.url));
   const byUrl = new Map(fetchedResults.map((f) => [f.url, f]));
+
+  // Day 2: the per-article quote extractions are independent model calls.
+  // Day 1 ran them sequentially (~10s each x 4 = ~40s of the step). Run
+  // them in parallel; the evidence assembly below stays sequential so the
+  // evidence ids are identical to day 1 (ev-1-0, ev-2-3, ...).
+  const cleanedByUrl = new Map<string, string>();
+  for (const r of top) {
+    const f = byUrl.get(r.url);
+    if (f && f.errors.length === 0 && f.text.trim().length >= 200) {
+      cleanedByUrl.set(r.url, cleanText(f.text));
+    }
+  }
+  const quotesByUrl = new Map<string, ExtractedQuote[] | null>();
+  await Promise.all([...cleanedByUrl.entries()].map(async ([url, cleaned]) => {
+    const r = top.find((x) => x.url === url)!;
+    const f = byUrl.get(url)!;
+    try {
+      const { quotes, lane } = await withTimeout(
+        extractQuotesFromText(claim, f.title || r.title, cleaned),
+        EXTRACT_TIMEOUT_MS,
+      );
+      lanes.add(lane);
+      quotesByUrl.set(url, quotes);
+    } catch {
+      // Model extraction failed: the assembly below falls back to a
+      // trimmed passage instead of failing the job.
+      quotesByUrl.set(url, null);
+    }
+  }));
 
   let n = 0;
   for (const r of top) {
@@ -76,26 +123,19 @@ export async function runExtractor(
       continue;
     }
     fetched++;
-    const cleaned = cleanText(f.text);
-    try {
-      const quotes = await extractQuotesFromText(claim, f.title || r.title, cleaned);
-      if (quotes.length === 0) {
-        // Model found nothing quotable: keep a trimmed passage as evidence.
+    const cleaned = cleanedByUrl.get(r.url)!;
+    const quotes = quotesByUrl.get(r.url);
+    if (quotes && quotes.length > 0) {
+      for (const q of quotes) {
         evidence.push({
-          id, url: f.finalUrl || r.url, title: f.title || r.title,
-          quote: cleaned.slice(0, 400), via: "fetch", fetchedAt: now,
+          id: `${id}-${evidence.length}`, url: f.finalUrl || r.url,
+          title: f.title || r.title, quote: q.quote.trim(),
+          via: "fetch", fetchedAt: now,
         });
-      } else {
-        for (const q of quotes) {
-          evidence.push({
-            id: `${id}-${evidence.length}`, url: f.finalUrl || r.url,
-            title: f.title || r.title, quote: q.quote.trim(),
-            via: "fetch", fetchedAt: now,
-          });
-        }
       }
-    } catch {
-      // Model extraction failed: fall back to a trimmed passage, not a failure.
+    } else {
+      // No quotable sentence found (or extraction failed): keep a trimmed
+      // passage as evidence.
       evidence.push({
         id, url: f.finalUrl || r.url, title: f.title || r.title,
         quote: cleaned.slice(0, 400), via: "fetch", fetchedAt: now,
@@ -116,5 +156,5 @@ export async function runExtractor(
     }
   }
 
-  return { evidence: evidence.slice(0, 8), fetched, blocked, snippetFallback };
+  return { evidence: evidence.slice(0, 8), fetched, blocked, snippetFallback, lanes: [...lanes] };
 }

@@ -124,26 +124,28 @@ export async function runJob(job: Job): Promise<Job> {
     job.evidence = ext.evidence;
     setStep(job, "extractor", {
       status: "done", endedAt: new Date().toISOString(), ms: Date.now() - t1,
-      summary: `${ext.evidence.length} bukti (${ext.fetched} fetch OK, ${ext.blocked} diblokir, ${ext.snippetFallback} fallback snippet)`,
+      summary: `${ext.evidence.length} bukti (${ext.fetched} fetch OK, ${ext.blocked} diblokir, ${ext.snippetFallback} fallback snippet; lane ${ext.lanes.join("/") || "-"})`,
     });
 
     // 3 — Skeptic
     const t2 = Date.now();
     setStep(job, "skeptic", { status: "running", startedAt: new Date().toISOString() });
-    job.skeptic = await runSkeptic(job.claim, job.evidence, job.lang);
+    const skepticOut = await runSkeptic(job.claim, job.evidence, job.lang);
+    job.skeptic = skepticOut;
     setStep(job, "skeptic", {
       status: "done", endedAt: new Date().toISOString(), ms: Date.now() - t2,
-      summary: `${job.skeptic.challenges.length} serangan, ${job.skeptic.alternativeExplanations.length} penjelasan alternatif`,
+      summary: `${skepticOut.challenges.length} serangan, ${skepticOut.alternativeExplanations.length} penjelasan alternatif (lane ${skepticOut.lane})`,
     });
 
     // 4 — Judge (+ code-level grounding filter)
     const t3 = Date.now();
     setStep(job, "judge", { status: "running", startedAt: new Date().toISOString() });
-    job.verdict = await runJudge(job.claim, job.evidence, job.skeptic, job.lang);
+    const judgeOut = await runJudge(job.claim, job.evidence, job.skeptic, job.lang);
+    job.verdict = judgeOut;
     groundingFilter(job);
     setStep(job, "judge", {
       status: "done", endedAt: new Date().toISOString(), ms: Date.now() - t3,
-      summary: `Verdict: ${job.verdict.verdict} (keyakinan ${(job.verdict.confidence * 100).toFixed(0)}%, ${job.verdict.claims.length} klaim berbukti, ${job.verdict.droppedClaims.length} dibuang)`,
+      summary: `Verdict: ${job.verdict.verdict} (keyakinan ${(job.verdict.confidence * 100).toFixed(0)}%, ${job.verdict.claims.length} klaim berbukti, ${job.verdict.droppedClaims.length} dibuang; lane ${judgeOut.lane}${judgeOut.retried ? ", retry output kosong" : ""})`,
     });
 
     job.status = "done";
