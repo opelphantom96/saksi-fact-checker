@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SAKSI — Demo Rekaman (Pemeriksa Fakta Multi-Agent)</title>
+<style>
+  :root { color-scheme: light dark; }
+  body { font-family: system-ui, -apple-system, sans-serif; max-width: 860px; margin: 2rem auto; padding: 0 1rem; line-height: 1.5; }
+  h1 { font-size: 1.6rem; margin-bottom: 0; }
+  .sub { color: #666; margin-top: .2rem; }
+  .demo-note { border: 1px solid #d97706; background: #fef3c7; color: #78350f; border-radius: 8px; padding: .7rem .9rem; margin: 1rem 0; font-size: .95rem; }
+  @media (prefers-color-scheme: dark) { .demo-note { background: #3a2f10; color: #fde68a; } }
+  .step { border: 1px solid #ccc; border-radius: 8px; padding: .7rem .9rem; margin: .6rem 0; }
+  .step .name { font-weight: 700; }
+  .step .status { float: right; font-size: .85rem; }
+  .step.done { border-color: #15803d; }
+  .step.failed { border-color: #b91c1c; }
+  .step .summary { font-size: .9rem; color: #555; margin-top: .3rem; }
+  .step .err { font-size: .9rem; color: #b91c1c; margin-top: .3rem; }
+  .verdict { border-radius: 8px; padding: 1rem; margin-top: 1rem; font-size: 1.1rem; }
+  .verdict.BENAR { background: #dcfce7; color: #14532d; }
+  .verdict.SALAH { background: #fee2e2; color: #7f1d1d; }
+  .verdict.BELUM { background: #fef3c7; color: #78350f; }
+  .evidence { border-left: 3px solid #888; padding: .4rem .8rem; margin: .6rem 0; font-size: .92rem; }
+  .evidence blockquote { margin: .3rem 0; font-style: italic; }
+  .evidence .via { font-size: .8rem; color: #666; }
+  .muted { color: #666; font-size: .9rem; }
+  pre { white-space: pre-wrap; word-break: break-word; background: #f4f4f4; padding: .8rem; border-radius: 8px; font-size: .85rem; }
+  .graph-wrap { position: relative; margin-top: 1rem; border: 1px solid #ccc; border-radius: 8px; padding: .8rem; }
+  .graph-wrap h3 { margin: 0 0 .6rem; font-size: 1rem; }
+  .graph-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem; position: relative; z-index: 1; }
+  .graph-cols h4 { margin: 0 0 .5rem; font-size: .85rem; color: #666; text-transform: uppercase; letter-spacing: .04em; }
+  .gnode { border: 1px solid #aaa; border-radius: 8px; padding: .5rem .6rem; margin-bottom: .6rem; font-size: .88rem; background: #fff; }
+  @media (prefers-color-scheme: dark) { .gnode { background: #1a1a1a; } }
+  .gnode.BENAR { border-color: #15803d; }
+  .gnode.SALAH { border-color: #b91c1c; }
+  .gnode.BELUM { border-color: #d97706; }
+  .gnode.snippet { border-style: dashed; }
+  .gnode .tag { font-size: .75rem; color: #666; display: block; margin-top: .25rem; }
+  .gnode a { word-break: break-all; }
+  .gnode.unused { opacity: .55; }
+  .graph-svg { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+  .graph-svg line { stroke: #888; stroke-width: 1.5; }
+  .dropped-box { margin-top: .8rem; border: 1px dashed #999; border-radius: 8px; padding: .6rem .8rem; font-size: .9rem; color: #666; }
+  .dropped-box s { color: #999; }
+  .jobs { list-style: none; padding: 0; }
+  .jobs li { border-bottom: 1px solid #ddd; padding: .45rem 0; font-size: .92rem; cursor: pointer; }
+  .jobs li:hover { text-decoration: underline; }
+  .jobs li.active { font-weight: 700; }
+  .badge { display: inline-block; font-size: .75rem; font-weight: 700; border-radius: 4px; padding: .05rem .4rem; margin-right: .4rem; }
+  .badge.BENAR { background: #dcfce7; color: #14532d; }
+  .badge.SALAH { background: #fee2e2; color: #7f1d1d; }
+  .badge.BELUM { background: #fef3c7; color: #78350f; }
+</style>
+</head>
+<body>
+<h1>SAKSI</h1>
+<p class="sub">Pemeriksa fakta multi-agent — Retriever → Extractor → Skeptic → Judge. Setiap klaim dalam verdict wajib punya sumber; klaim tanpa sumber dibuang otomatis.</p>
+
+<div class="demo-note"><strong>Mode demo — rekaman job nyata.</strong> Job di bawah ini benar-benar dijalankan oleh 4 agent SAKSI (retrieval TinyFish + lane model gratis) di server lokal pada 3–5 Des 2026, lengkap dengan bukti dan jejak waktunya. Pemeriksaan klaim <em>baru</em> secara live butuh server SAKSI — jalankan sendiri dari repo publik: <a href="https://github.com/opelphantom96/saksi-fact-checker" target="_blank" rel="noopener">github.com/opelphantom96/saksi-fact-checker</a> (README → <code>npm install && npm run dev</code>). Tidak ada hasil di halaman ini yang dibuat-buat.</div>
+
+<h3>Job rekaman — klik untuk melihat</h3>
+<ul class="jobs" id="jobList"></ul>
+
+<div id="steps"></div>
+<div id="result"></div>
+
+<p class="muted">SAKSI — Zyrelyx Global AI Hackathon, 1–7 Des 2026. Repo: <a href="https://github.com/opelphantom96/saksi-fact-checker" target="_blank" rel="noopener">github.com/opelphantom96/saksi-fact-checker</a></p>
+
+<script>
+const JOBS = __DEMO_JOBS_JSON__;
+const stepsEl = document.getElementById('steps');
+const resultEl = document.getElementById('result');
+const jobListEl = document.getElementById('jobList');
+
+const LABELS = {
+  retriever: '1 · Retriever — mencari sumber',
+  extractor: '2 · Extractor — mengambil bukti',
+  skeptic: '3 · Skeptic — menyerang klaim',
+  judge: '4 · Judge — memberi verdict',
+};
+const STATUS_TEXT = { pending: 'menunggu', running: 'berjalan…', done: 'selesai ✓', failed: 'gagal ✗' };
+
+function escapeHtml(s) {
+  return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+function verdictClass(v) { return v === 'BENAR' ? 'BENAR' : v === 'SALAH' ? 'SALAH' : 'BELUM'; }
+
+function renderGraph(job) {
+  const v = job.verdict;
+  const evById = Object.fromEntries((job.evidence || []).map(e => [e.id, e]));
+  const usedIds = new Set((v.claims || []).flatMap(c => c.evidenceIds || []));
+  const claimsHtml = (v.claims || []).map((c, i) => `
+    <div class="gnode ${verdictClass(c.verdict)}" data-claim="${i}">
+      <strong>${escapeHtml(c.text)}</strong>
+      <span class="tag">verdict klaim: ${c.verdict} · ${(c.evidenceIds || []).length} bukti</span>
+    </div>`).join('');
+  const evHtml = (job.evidence || []).map((e) => `
+    <div class="gnode ${e.via === 'snippet' ? 'snippet' : ''} ${usedIds.has(e.id) ? '' : 'unused'}" data-ev="${e.id}">
+      <a href="${escapeHtml(e.url)}" target="_blank" rel="noopener">${escapeHtml(e.title || e.url)}</a>
+      <span class="tag">${e.id} · ${e.via === 'fetch' ? 'teks artikel' : 'cuplikan pencarian (fetch diblokir)'}${usedIds.has(e.id) ? '' : ' · tidak dikutip Judge'}</span>
+    </div>`).join('');
+  const droppedHtml = (v.droppedClaims && v.droppedClaims.length) ? `
+    <div class="dropped-box"><strong>Dibuang otomatis (tanpa bukti):</strong>
+      <ul>${v.droppedClaims.map(d => `<li><s>${escapeHtml(d)}</s></li>`).join('')}</ul>
+      <span class="muted">Aturan grounding SAKSI: klaim tanpa sumber tidak pernah masuk verdict.</span>
+    </div>` : '';
+  return `
+    <div class="graph-wrap" id="graphWrap">
+      <h3>Graf bukti — klaim ↔ sumber</h3>
+      <svg class="graph-svg" id="graphSvg"></svg>
+      <div class="graph-cols">
+        <div><h4>Klaim dalam verdict (${(v.claims || []).length})</h4>${claimsHtml || '<p class="muted">Tidak ada klaim berbukti.</p>'}</div>
+        <div><h4>Bukti (${(job.evidence || []).length})</h4>${evHtml || '<p class="muted">Tidak ada bukti.</p>'}</div>
+      </div>
+      ${droppedHtml}
+    </div>`;
+}
+
+function drawGraphLines(job) {
+  const wrap = document.getElementById('graphWrap');
+  const svg = document.getElementById('graphSvg');
+  if (!wrap || !svg) return;
+  const v = job.verdict;
+  const wrapRect = wrap.getBoundingClientRect();
+  svg.setAttribute('width', wrapRect.width);
+  svg.setAttribute('height', wrapRect.height);
+  svg.setAttribute('viewBox', `0 0 ${wrapRect.width} ${wrapRect.height}`);
+  let lines = '';
+  (v.claims || []).forEach((c, i) => {
+    const from = wrap.querySelector(`[data-claim="${i}"]`);
+    if (!from) return;
+    const fr = from.getBoundingClientRect();
+    const x1 = fr.right - wrapRect.left;
+    const y1 = fr.top - wrapRect.top + fr.height / 2;
+    (c.evidenceIds || []).forEach(id => {
+      const to = wrap.querySelector(`[data-ev="${id}"]`);
+      if (!to) return;
+      const tr = to.getBoundingClientRect();
+      const x2 = tr.left - wrapRect.left;
+      const y2 = tr.top - wrapRect.top + tr.height / 2;
+      lines += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" />`;
+    });
+  });
+  svg.innerHTML = lines;
+}
+
+function render(job) {
+  stepsEl.innerHTML = job.steps.map(s => `
+    <div class="step ${s.status}">
+      <span class="status">${STATUS_TEXT[s.status]}${s.ms ? ` · ${(s.ms/1000).toFixed(1)} dtk` : ''}</span>
+      <span class="name">${LABELS[s.agent]}</span>
+      ${s.summary ? `<div class="summary">${escapeHtml(s.summary)}</div>` : ''}
+      ${s.error ? `<div class="err">Error: ${escapeHtml(s.error)}</div>` : ''}
+    </div>`).join('');
+  const v = job.verdict;
+  if (job.status === 'done' && v) {
+    const cls = verdictClass(v.verdict);
+    const evById = Object.fromEntries((job.evidence || []).map(e => [e.id, e]));
+    resultEl.innerHTML = `
+      <div class="verdict ${cls}"><strong>Verdict: ${v.verdict}</strong> — keyakinan ${Math.round(v.confidence*100)}%</div>
+      <p>${escapeHtml(v.reasoning || '')}</p>
+      ${renderGraph(job)}
+      ${v.claims.map(c => `
+        <div class="evidence"><strong>${escapeHtml(c.text)}</strong> — ${c.verdict}
+          ${c.evidenceIds.map(id => evById[id] ? `
+            <blockquote>“${escapeHtml(evById[id].quote)}”</blockquote>
+            <a href="${escapeHtml(evById[id].url)}" target="_blank" rel="noopener">${escapeHtml(evById[id].title || evById[id].url)}</a>
+            <span class="via">(${evById[id].via === 'fetch' ? 'teks artikel' : 'cuplikan pencarian — fetch diblokir'})</span>` : '').join('')}
+        </div>`).join('')}
+      ${job.skeptic ? `<details><summary>Serangan Skeptic (${job.skeptic.challenges.length})</summary><pre>${escapeHtml(JSON.stringify(job.skeptic, null, 2))}</pre></details>` : ''}
+      <p class="muted">Job ${job.id} · dijalankan ${new Date(job.createdAt).toLocaleString('id-ID')} · rekaman asli di repo (<code>evidence/runs/${job.id}.json</code>)</p>`;
+    requestAnimationFrame(() => drawGraphLines(job));
+  } else {
+    resultEl.innerHTML = `<p style="color:#b91c1c">Job ini gagal: ${escapeHtml(job.error || 'tidak diketahui')}</p>`;
+  }
+}
+
+window.addEventListener('resize', () => {
+  if (window._lastJob) drawGraphLines(window._lastJob);
+});
+
+jobListEl.innerHTML = JOBS.map((j, i) => `
+  <li data-i="${i}"><span class="badge ${j.verdict ? verdictClass(j.verdict.verdict) : 'BELUM'}">${j.verdict ? j.verdict.verdict : j.status}</span>${escapeHtml(j.claim)} <span class="muted">· ${new Date(j.createdAt).toLocaleDateString('id-ID')}</span></li>`).join('');
+jobListEl.querySelectorAll('li').forEach(li => li.addEventListener('click', () => {
+  jobListEl.querySelectorAll('li').forEach(x => x.classList.remove('active'));
+  li.classList.add('active');
+  const job = JOBS[Number(li.dataset.i)];
+  window._lastJob = job;
+  render(job);
+  window.scrollTo({ top: stepsEl.offsetTop - 10, behavior: 'smooth' });
+}));
+if (JOBS.length) {
+  jobListEl.querySelector('li').classList.add('active');
+  window._lastJob = JOBS[0];
+  render(JOBS[0]);
+}
+</script>
+</body>
+</html>

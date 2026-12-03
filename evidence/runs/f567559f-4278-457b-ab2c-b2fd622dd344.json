@@ -1,0 +1,285 @@
+{
+  "id": "f567559f-4278-457b-ab2c-b2fd622dd344",
+  "claim": "Bumi itu datar",
+  "lang": "en",
+  "createdAt": "2026-12-03T22:03:52.433Z",
+  "status": "done",
+  "steps": [
+    {
+      "agent": "retriever",
+      "status": "done",
+      "startedAt": "2026-12-03T22:03:52.439Z",
+      "endedAt": "2026-12-03T22:04:01.282Z",
+      "ms": 8843,
+      "summary": "10 sumber dari 3 query (Bumi itu datar | fact check Bumi itu datar | is it true that Bumi itu datar)"
+    },
+    {
+      "agent": "extractor",
+      "status": "done",
+      "startedAt": "2026-12-03T22:04:01.292Z",
+      "endedAt": "2026-12-03T22:04:13.933Z",
+      "ms": 12641,
+      "summary": "8 bukti (4 fetch OK, 0 diblokir, 0 fallback snippet; lane tokenlab)"
+    },
+    {
+      "agent": "skeptic",
+      "status": "done",
+      "startedAt": "2026-12-03T22:04:13.942Z",
+      "endedAt": "2026-12-03T22:04:18.658Z",
+      "ms": 4716,
+      "summary": "5 serangan, 3 penjelasan alternatif (lane upstage)"
+    },
+    {
+      "agent": "judge",
+      "status": "done",
+      "startedAt": "2026-12-03T22:04:18.667Z",
+      "endedAt": "2026-12-03T22:04:34.162Z",
+      "ms": 15495,
+      "summary": "Verdict: SALAH (keyakinan 97%, 6 klaim berbukti, 12 dibuang; lane tokenlab)"
+    }
+  ],
+  "searchResults": [
+    {
+      "title": "Mengungkap Tabir Bumi Datar: Antara Keyakinan, Fakta Sains, dan Ilmu tentang Bentuk Bumi - S1 Pendidikan Fisika - Universitas Negeri Surabaya",
+      "url": "https://pendidikan-fisika.fmipa.unesa.ac.id/post/mengungkap-tabir-bumi-datar-antara-keyakinan-fakta-sains-dan-ilmu-tentang-bentuk-bumi",
+      "snippet": "Bumi Datar: Di tengah kemajuan teknologi ruang angkasa, masih ada kelompok yang yakin bahwa Bumi sebenarnya datar. Mereka dikenal sebagai penganut Flat ...",
+      "siteName": "pendidikan-fisika.fmipa.unesa.ac.id"
+    },
+    {
+      "title": "Bumi datar",
+      "url": "https://id.wikipedia.org/wiki/Bumi_datar",
+      "snippet": "terutama termasuk kosmologi kuno Timur Dekat. Model ini telah mengalami kebangkitan kembali baru-baru ini sebagai teori konspirasi.\nGagasan tentang Bumi bulat muncul dalam filsafat Yunani kuno",
+      "siteName": "id.wikipedia.org",
+      "date": "2026-09-25T13:29:20Z"
+    },
+    {
+      "title": "Mau membuktikan Bumi tidak datar tak perlu pakai roket. Cukup eksperimen sederhana",
+      "url": "https://theconversation.com/mau-membuktikan-bumi-tidak-datar-tak-perlu-pakai-roket-cukup-eksperimen-sederhana-88332",
+      "snippet": "Mike Hughes siap membangun roketnya untuk membuktikan sendiri bahwa Bumi itu datar. Dalam 50 tahun terakhir, banyak gambar Bumi dari luar ...",
+      "siteName": "theconversation.com",
+      "date": "Dec 14, 2017"
+    },
+    {
+      "title": "Viral Ceramah Ustaz Bumi Datar, Cek Bukti-Bukti Planet ini Bulat",
+      "url": "https://cnnindonesia.com/teknologi/20240516170250-199-1098579/viral-ceramah-ustaz-bumi-datar-cek-bukti-bukti-planet-ini-bulat",
+      "snippet": "Al-Ghasiyah ayat 20 dan QS. Al-Hijr ayat 19, yang memakai kata \"suthihat\" (سُطِحَتْ) yang diterjemahkan sebagai \"dihamparkan.\" Hal ini diklaim oleh mereka sebagai penjelasan bahwa Bumi itu datar.",
+      "siteName": "cnnindonesia.com",
+      "date": "2024-05-17T01:36:54Z"
+    },
+    {
+      "title": "Mitos Bumi datar",
+      "url": "https://id.wikipedia.org/wiki/Mitos_bumi_datar",
+      "snippet": "adalah kesalahpahaman masa kini yang mengira bahwa masyarakat Abad Pertengahan di Eropa menganggap Bumi itu datar, bukan bulat.\nPada Abad Pertengahan awal, hampir semua ilmuwan menegaskan bahwa",
+      "siteName": "id.wikipedia.org",
+      "date": "2026-09-22T02:44:10Z"
+    },
+    {
+      "title": "Teori Bumi Bulat vs Bumi Datar, Manakah yang Benar?",
+      "url": "https://www.ruangguru.com/blog/teori-bumi-bulat-vs-bumi-datar",
+      "snippet": "Teori Bumi datar adalah teori yang menyatakan bahwa Bumi tidak berbentuk bulat seperti yang selama ini dipercaya, melainkan bentuknya datar atau flat seperti ...",
+      "siteName": "www.ruangguru.com"
+    },
+    {
+      "title": "Ilmuwan Bikin Peta 'Bumi Datar' Paling Sempurna",
+      "url": "https://inet.detik.com/science/d-5472590/ilmuwan-bikin-peta-bumi-datar-paling-sempurna",
+      "snippet": "-\nBumi itu bulat, namun dalam peta ini bentuknya menjadi datar. Kenapa demikian? Bukan karena Bumi benar-benar datar melainkan",
+      "siteName": "inet.detik.com",
+      "date": "2021-02-26T02:19:33Z"
+    },
+    {
+      "title": "Menelusuri Sudut Pandang Orang-Orang Penganut Bumi Datar melalui Buku The Flat Earth Conspiracy",
+      "url": "https://oif.umsu.ac.id/menelusuri-sudut-pandang-orang-orang-penganut-bumi-datar-melalui-buku-the-flat-earth-conspiracy/",
+      "snippet": "Eric Dubay adalah seorang peneliti Bumi datar yang terkemuka. Bumi datar seolah-olah merupakan orang-orang selama ini disembunyikan.Pandangan",
+      "siteName": "oif.umsu.ac.id",
+      "date": "Nov 13, 2026"
+    },
+    {
+      "title": "Apakah Bumi Bulat Bola Atau Datar Menurut Pandangan Syariat?",
+      "url": "https://muslim.or.id/28368-apakah-bumi-bulat-bola-atau-datar-menurut-pandangan-syariat.html",
+      "snippet": "“Makna 'sutihat' zahirnya menunjukkan bahwa bumi itu datar dan dijelaskan oleh ulama, bukan bulat sebagaimana dikatakan oleh ahli astronom”[5.",
+      "siteName": "muslim.or.id",
+      "date": "Jul 14, 2016"
+    },
+    {
+      "title": "CEK FAKTA: Benarkah The New York Journal Menulis Artikel Bumi Datar pada 1897?",
+      "url": "https://kompas.com/cekfakta/read/2022/12/16/154500482/cek-fakta--benarkah-the-new-york-journal-menulis-artikel-bumi-datar",
+      "snippet": "menyimpulkan jurnal itu tayang disertai dengan konteks yang salah. Faktanya, artikel menceritakan menceritakan kelompok yang mempercayai bumi itu datar dan meondokumentasikan upaya-upaya mereka.",
+      "siteName": "kompas.com",
+      "date": "2022-12-16T08:45:00Z"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "ev-1-0",
+      "url": "https://pendidikan-fisika.fmipa.unesa.ac.id/post/mengungkap-tabir-bumi-datar-antara-keyakinan-fakta-sains-dan-ilmu-tentang-bentuk-bumi",
+      "title": "Mengungkap Tabir Bumi Datar: Antara Keyakinan, Fakta Sains, dan Ilmu tentang Bentuk Bumi — S1 Pendidikan Fisika | FMIPA Universitas Negeri Surabaya",
+      "quote": "Padahal, ribuan penelitian ilmiah lintas negara menunjukkan sebaliknya: Bumi berbentuk bulat, berotasi, dan beredar mengelilingi Matahari sebagaimana dibuktikan sejak era Galileo hingga era satelit modern.",
+      "via": "fetch",
+      "fetchedAt": "2026-12-03T22:04:13.933Z"
+    },
+    {
+      "id": "ev-1-1",
+      "url": "https://pendidikan-fisika.fmipa.unesa.ac.id/post/mengungkap-tabir-bumi-datar-antara-keyakinan-fakta-sains-dan-ilmu-tentang-bentuk-bumi",
+      "title": "Mengungkap Tabir Bumi Datar: Antara Keyakinan, Fakta Sains, dan Ilmu tentang Bentuk Bumi — S1 Pendidikan Fisika | FMIPA Universitas Negeri Surabaya",
+      "quote": "Banyak peristiwa alam yang tidak bisa dijelaskan secara konsisten jika Bumi datar. Misalnya, bentuk bayangan Bumi pada saat gerhana bulan selalu melengkung.",
+      "via": "fetch",
+      "fetchedAt": "2026-12-03T22:04:13.933Z"
+    },
+    {
+      "id": "ev-1-2",
+      "url": "https://pendidikan-fisika.fmipa.unesa.ac.id/post/mengungkap-tabir-bumi-datar-antara-keyakinan-fakta-sains-dan-ilmu-tentang-bentuk-bumi",
+      "title": "Mengungkap Tabir Bumi Datar: Antara Keyakinan, Fakta Sains, dan Ilmu tentang Bentuk Bumi — S1 Pendidikan Fisika | FMIPA Universitas Negeri Surabaya",
+      "quote": "Bumi datar memang menarik sebagai bahan diskusi, namun bukti ilmiah menunjukkan sebaliknya: Bumi berbentuk bulat, berotasi, dan beredar mengelilingi Matahari.",
+      "via": "fetch",
+      "fetchedAt": "2026-12-03T22:04:13.933Z"
+    },
+    {
+      "id": "ev-2-3",
+      "url": "https://id.wikipedia.org/wiki/Bumi_datar",
+      "title": "Bumi datar - Wikipedia bahasa Indonesia, ensiklopedia bebas",
+      "quote": "**Bumi Datar** adalah konsepsi kuno dan terbukti secara ilmiah keliru tentang bentuk Bumi sebagai bidang atau cakram.",
+      "via": "fetch",
+      "fetchedAt": "2026-12-03T22:04:13.933Z"
+    },
+    {
+      "id": "ev-2-4",
+      "url": "https://id.wikipedia.org/wiki/Bumi_datar",
+      "title": "Bumi datar - Wikipedia bahasa Indonesia, ensiklopedia bebas",
+      "quote": "Meskipun fakta ilmiah dan efek jelas dari kebulatan Bumi, pseudoscience[13] teori konspirasi Bumi datar tetap ada.",
+      "via": "fetch",
+      "fetchedAt": "2026-12-03T22:04:13.933Z"
+    },
+    {
+      "id": "ev-2-5",
+      "url": "https://id.wikipedia.org/wiki/Bumi_datar",
+      "title": "Bumi datar - Wikipedia bahasa Indonesia, ensiklopedia bebas",
+      "quote": "Sekitar tahun 330 SM, mantan muridnya, Aristoteles, telah memberikan bukti empiris yang kuat untuk Bumi bulat.",
+      "via": "fetch",
+      "fetchedAt": "2026-12-03T22:04:13.933Z"
+    },
+    {
+      "id": "ev-3-6",
+      "url": "https://theconversation.com/mau-membuktikan-bumi-tidak-datar-tak-perlu-pakai-roket-cukup-eksperimen-sederhana-88332",
+      "title": "Mau membuktikan Bumi tidak datar tak perlu pakai roket. Cukup eksperimen sederhana",
+      "quote": "Dalam 50 tahun terakhir, banyak gambar Bumi dari luar angkasa yang tersedia. Sudah cukup bukti untuk melihat bahwa planet kita betul-betul bulat.",
+      "via": "fetch",
+      "fetchedAt": "2026-12-03T22:04:13.933Z"
+    },
+    {
+      "id": "ev-3-7",
+      "url": "https://theconversation.com/mau-membuktikan-bumi-tidak-datar-tak-perlu-pakai-roket-cukup-eksperimen-sederhana-88332",
+      "title": "Mau membuktikan Bumi tidak datar tak perlu pakai roket. Cukup eksperimen sederhana",
+      "quote": "Bila Bumi itu benar-benar datar, maka seharusnya kedua tongkat itu memiliki bayangan yang sama (atau tidak punya bayangan sama sekali) karena posisi mereka terhadap sudut matahari adalah sama.",
+      "via": "fetch",
+      "fetchedAt": "2026-12-03T22:04:13.933Z"
+    }
+  ],
+  "skeptic": {
+    "lane": "upstage",
+    "challenges": [
+      {
+        "point": "Klaim 'Bumi itu datar' tidak memiliki bukti empiris langsung yang independen; seluruh bukti yang disajikan justru bersifat menyangkal atau menjelaskan kesalahan klaim, sehingga tidak ada data yang mendukung versi datar.",
+        "severity": "tinggi"
+      },
+      {
+        "point": "Sumber ev-1-1 dan ev-3-7 hanya menyebut satu atau dua indikator (bayangan gerhana bulan, bayangan tongkat) yang bisa dijelaskan oleh model lain jika diasumsikan konspirasi atau kesalahan pengukuran, sehingga bukti tunggal tersebut tidak menutup semua penjelasan alternatif.",
+        "severity": "sedang"
+      },
+      {
+        "point": "Kutipan ev-2-3 dan ev-2-4 berasal dari ensiklopedia yang bersifat referensi umum dan menyebut teori sebagai pseudosains, tetapi tidak menyajikan data pengukuran konkret atau metode verifikasi yang dapat direplikasi pembaca.",
+        "severity": "rendah"
+      },
+      {
+        "point": "Bukti berbasis gambar satelit dan teori fisika modern bisa dianggap mengikuti kerangka yang sama dengan klaim yang diuji, sehingga tidak ada konfirmasi independen dari metode pengukuran berbeda seperti pengukuran gravitasi, waktu sirkulasi bintang, atau pelayaran jarak jauh.",
+        "severity": "sedang"
+      },
+      {
+        "point": "Tidak ada pengecekan apakah pernyataan tentang kesepakatan ilmiah masih berlaku atau telah diperbarui oleh perkembangan pengamatan terbaru, sehingga klaim kesepakatan ilmiah bisa berisiko usang jika hanya bersandar pada sumber lama.",
+        "severity": "rendah"
+      }
+    ],
+    "alternativeExplanations": [
+      "Persepsi Bumi datar bisa berasal dari skala lokal yang sangat besar sehingga kelengkungan terasa tak terasa pada pengalaman sehari-hari, bukan dari bukti bahwa permukaannya benar-benar datar.",
+      "Teori Bumi datar dapat bertahan sebagai penjelasan konspiratif yang menolak bukti resmi, sehingga keberadaan bukti ilmiah tidak otomatis menghapus keyakinan tanpa penjelasan tentang mengapa bukti dianggap palsu.",
+      "Beberapa argumen sederhana seperti bayangan gerhana atau bayangan tongkat bisa dijelaskan ulang oleh model alternatif jika diasumsikan ada penyesuaian parameter atau kesalahan observasi, sehingga tidak membuktikan secara mandiri tanpa data pendukung."
+    ],
+    "missingEvidence": [
+      "Data pengukuran langsung yang dapat direplikasi, seperti pengukuran lintang dan horizon, waktu terbitnya bintang, atau pengukuran gravitasi di lokasi berbeda.",
+      "Penjelasan rinci tentang bagaimana teori Bumi datar dapat menjelaskan banyak fenomena sekaligus, bukan hanya satu atau dua contoh.",
+      "Sumber primer atau data observasional terbaru yang tidak bergantung pada artikel populer atau ensiklopedia.",
+      "Uji pemisah yang jelas antara prediksi Bumi bulat dan Bumi datar untuk menguji mana yang lebih akurat."
+    ]
+  },
+  "verdict": {
+    "verdict": "SALAH",
+    "confidence": 0.97,
+    "reasoning": "The claim 'Bumi itu datar' (the Earth is flat) is directly contradicted by all provided evidence. Multiple independent sources state that the Earth is spherical and that the flat-Earth idea is scientifically incorrect. Evidence ev-1-0, ev-1-2, ev-2-3, ev-2-4, ev-2-5, ev-3-6, and ev-3-7 all support a spherical Earth and refute the flat-Earth claim. The Skeptic's challenges question the completeness and independence of the evidence, but they do not provide any evidence supporting a flat Earth. Since the claim is contradicted by the available evidence, the verdict is FALSE.",
+    "claims": [
+      {
+        "text": "The Earth is flat.",
+        "verdict": "SALAH",
+        "evidenceIds": [
+          "ev-1-0",
+          "ev-1-2",
+          "ev-2-3",
+          "ev-2-4",
+          "ev-2-5",
+          "ev-3-6",
+          "ev-3-7"
+        ]
+      },
+      {
+        "text": "Scientific research across countries shows the Earth is round, rotates, and orbits the Sun.",
+        "verdict": "BENAR",
+        "evidenceIds": [
+          "ev-1-0",
+          "ev-1-2"
+        ]
+      },
+      {
+        "text": "The flat-Earth concept is an ancient and scientifically proven incorrect conception of the Earth's shape as a plane or disk.",
+        "verdict": "BENAR",
+        "evidenceIds": [
+          "ev-2-3"
+        ]
+      },
+      {
+        "text": "The shape of Earth's shadow during a lunar eclipse is always curved, which is inconsistent with a flat Earth.",
+        "verdict": "BENAR",
+        "evidenceIds": [
+          "ev-1-1"
+        ]
+      },
+      {
+        "text": "Satellite images from the last 50 years provide sufficient evidence that the planet is round.",
+        "verdict": "BENAR",
+        "evidenceIds": [
+          "ev-3-6"
+        ]
+      },
+      {
+        "text": "Aristotle provided strong empirical evidence for a spherical Earth around 330 BC.",
+        "verdict": "BENAR",
+        "evidenceIds": [
+          "ev-2-5"
+        ]
+      }
+    ],
+    "droppedClaims": [
+      "The Skeptic's claim that there is no independent empirical evidence supporting the flat Earth (this is a challenge, not a factual claim to verify).",
+      "The Skeptic's claim that single indicators like eclipse shadows or stick shadows can be explained by alternative models (this is a hypothetical challenge without supporting evidence).",
+      "The Skeptic's claim that encyclopedia sources are general references and do not present concrete measurement data (this is a critique of source type, not a verifiable factual claim).",
+      "The Skeptic's claim that satellite images and modern physics follow the same framework as the tested claim (this is an assertion without evidence).",
+      "The Skeptic's claim that there is no check whether the scientific consensus statement is still current (this is a methodological critique, not a factual claim).",
+      "The alternative explanation that flat-Earth perception comes from local scale (this is a hypothesis, not evidence).",
+      "The alternative explanation that flat-Earth theory persists as a conspiracy (this is a sociological hypothesis, not evidence).",
+      "The alternative explanation that simple arguments can be re-explained by alternative models (this is a hypothetical, not evidence).",
+      "Missing evidence: direct replicable measurement data such as latitude and horizon measurements, star rise times, or gravity measurements at different locations.",
+      "Missing evidence: detailed explanation of how flat-Earth theory can explain many phenomena at once.",
+      "Missing evidence: primary sources or recent observational data not dependent on popular articles or encyclopedias.",
+      "Missing evidence: a clear discriminating test between spherical and flat Earth predictions."
+    ],
+    "lane": "tokenlab",
+    "retried": false
+  }
+}

@@ -3,4 +3,6 @@ dist/
 data/
 .env
 *.log
+day3-tests.jsonl
+tools/cloudflared
 .DS_Store

@@ -6,11 +6,12 @@
 <title>SAKSI — Pemeriksa Fakta Multi-Agent</title>
 <style>
   :root { color-scheme: light dark; }
-  body { font-family: system-ui, -apple-system, sans-serif; max-width: 760px; margin: 2rem auto; padding: 0 1rem; line-height: 1.5; }
+  body { font-family: system-ui, -apple-system, sans-serif; max-width: 860px; margin: 2rem auto; padding: 0 1rem; line-height: 1.5; }
   h1 { font-size: 1.6rem; margin-bottom: 0; }
   .sub { color: #666; margin-top: .2rem; }
   textarea { width: 100%; min-height: 4.5rem; font: inherit; padding: .6rem; box-sizing: border-box; }
   button { font: inherit; padding: .6rem 1.2rem; cursor: pointer; margin-top: .5rem; }
+  button:disabled { opacity: .5; cursor: default; }
   .examples { font-size: .9rem; color: #666; margin-top: .5rem; }
   .examples a { cursor: pointer; text-decoration: underline; }
   .step { border: 1px solid #ccc; border-radius: 8px; padding: .7rem .9rem; margin: .6rem 0; }
@@ -20,6 +21,7 @@
   .step.done { border-color: #15803d; }
   .step.failed { border-color: #b91c1c; }
   .step .summary { font-size: .9rem; color: #555; margin-top: .3rem; }
+  .step .err { font-size: .9rem; color: #b91c1c; margin-top: .3rem; }
   .verdict { border-radius: 8px; padding: 1rem; margin-top: 1rem; font-size: 1.1rem; }
   .verdict.BENAR { background: #dcfce7; color: #14532d; }
   .verdict.SALAH { background: #fee2e2; color: #7f1d1d; }
@@ -30,6 +32,33 @@
   .dropped { font-size: .9rem; color: #666; }
   .muted { color: #666; font-size: .9rem; }
   pre { white-space: pre-wrap; word-break: break-word; background: #f4f4f4; padding: .8rem; border-radius: 8px; font-size: .85rem; }
+  /* Evidence graph */
+  .graph-wrap { position: relative; margin-top: 1rem; border: 1px solid #ccc; border-radius: 8px; padding: .8rem; }
+  .graph-wrap h3 { margin: 0 0 .6rem; font-size: 1rem; }
+  .graph-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem; position: relative; z-index: 1; }
+  .graph-cols h4 { margin: 0 0 .5rem; font-size: .85rem; color: #666; text-transform: uppercase; letter-spacing: .04em; }
+  .gnode { border: 1px solid #aaa; border-radius: 8px; padding: .5rem .6rem; margin-bottom: .6rem; font-size: .88rem; background: #fff; }
+  @media (prefers-color-scheme: dark) { .gnode { background: #1a1a1a; } }
+  .gnode.BENAR { border-color: #15803d; }
+  .gnode.SALAH { border-color: #b91c1c; }
+  .gnode.BELUM { border-color: #d97706; }
+  .gnode.snippet { border-style: dashed; }
+  .gnode .tag { font-size: .75rem; color: #666; display: block; margin-top: .25rem; }
+  .gnode a { word-break: break-all; }
+  .gnode.unused { opacity: .55; }
+  .graph-svg { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+  .graph-svg line { stroke: #888; stroke-width: 1.5; }
+  .dropped-box { margin-top: .8rem; border: 1px dashed #999; border-radius: 8px; padding: .6rem .8rem; font-size: .9rem; color: #666; }
+  .dropped-box s { color: #999; }
+  .past { margin-top: 2rem; }
+  .past ul { list-style: none; padding: 0; }
+  .past li { border-bottom: 1px solid #ddd; padding: .45rem 0; font-size: .92rem; cursor: pointer; }
+  .past li:hover { text-decoration: underline; }
+  .badge { display: inline-block; font-size: .75rem; font-weight: 700; border-radius: 4px; padding: .05rem .4rem; margin-right: .4rem; }
+  .badge.BENAR { background: #dcfce7; color: #14532d; }
+  .badge.SALAH { background: #fee2e2; color: #7f1d1d; }
+  .badge.BELUM { background: #fef3c7; color: #78350f; }
+  .timer { font-size: .9rem; color: #d97706; margin-left: .6rem; }
 </style>
 </head>
 <body>
@@ -39,7 +68,7 @@
 <form id="form">
   <label for="claim"><strong>Klaim untuk diperiksa</strong></label><br>
   <textarea id="claim" placeholder="Contoh: Foto buaya berenang di dekat toko kelontong saat banjir adalah asli"></textarea><br>
-  <button type="submit" id="submitBtn">Periksa klaim</button>
+  <button type="submit" id="submitBtn">Periksa klaim</button><span class="timer" id="timer"></span>
 </form>
 <p class="examples">Contoh:
   <a data-claim="Foto buaya berenang di dekat toko kelontong saat banjir adalah asli">hoaks buaya banjir</a> ·
@@ -50,12 +79,19 @@
 <div id="steps"></div>
 <div id="result"></div>
 
+<div class="past" id="past">
+  <h3>Job sebelumnya</h3>
+  <p class="muted">Memuat…</p>
+</div>
+
 <script>
 const form = document.getElementById('form');
 const claimEl = document.getElementById('claim');
 const stepsEl = document.getElementById('steps');
 const resultEl = document.getElementById('result');
 const submitBtn = document.getElementById('submitBtn');
+const timerEl = document.getElementById('timer');
+const pastEl = document.getElementById('past');
 
 document.querySelectorAll('.examples a').forEach(a => {
   a.addEventListener('click', () => { claimEl.value = a.dataset.claim; });
@@ -69,21 +105,97 @@ const LABELS = {
 };
 const STATUS_TEXT = { pending: 'menunggu', running: 'berjalan…', done: 'selesai ✓', failed: 'gagal ✗' };
 
+function escapeHtml(s) {
+  return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+function verdictClass(v) { return v === 'BENAR' ? 'BENAR' : v === 'SALAH' ? 'SALAH' : 'BELUM'; }
+
+let timerInt = null;
+let timerStart = 0;
+function startTimer() {
+  stopTimer();
+  timerStart = Date.now();
+  timerEl.textContent = '⏱ 0 dtk';
+  timerInt = setInterval(() => { timerEl.textContent = '⏱ ' + ((Date.now() - timerStart) / 1000).toFixed(0) + ' dtk'; }, 500);
+}
+function stopTimer() { if (timerInt) { clearInterval(timerInt); timerInt = null; } timerEl.textContent = ''; }
+
+/** Evidence graph: claims (left) ↔ evidence (right), drawn from the job record only. */
+function renderGraph(job) {
+  const v = job.verdict;
+  const evById = Object.fromEntries((job.evidence || []).map(e => [e.id, e]));
+  const usedIds = new Set((v.claims || []).flatMap(c => c.evidenceIds || []));
+  const claimsHtml = (v.claims || []).map((c, i) => `
+    <div class="gnode ${verdictClass(c.verdict)}" data-claim="${i}">
+      <strong>${escapeHtml(c.text)}</strong>
+      <span class="tag">verdict klaim: ${c.verdict} · ${(c.evidenceIds || []).length} bukti</span>
+    </div>`).join('');
+  const evHtml = (job.evidence || []).map((e, i) => `
+    <div class="gnode ${e.via === 'snippet' ? 'snippet' : ''} ${usedIds.has(e.id) ? '' : 'unused'}" data-ev="${e.id}">
+      <a href="${escapeHtml(e.url)}" target="_blank" rel="noopener">${escapeHtml(e.title || e.url)}</a>
+      <span class="tag">${e.id} · ${e.via === 'fetch' ? 'teks artikel' : 'cuplikan pencarian (fetch diblokir)'}${usedIds.has(e.id) ? '' : ' · tidak dikutip Judge'}</span>
+    </div>`).join('');
+  const droppedHtml = (v.droppedClaims && v.droppedClaims.length) ? `
+    <div class="dropped-box"><strong>Dibuang otomatis (tanpa bukti):</strong>
+      <ul>${v.droppedClaims.map(d => `<li><s>${escapeHtml(d)}</s></li>`).join('')}</ul>
+      <span class="muted">Aturan grounding SAKSI: klaim tanpa sumber tidak pernah masuk verdict.</span>
+    </div>` : '';
+  return `
+    <div class="graph-wrap" id="graphWrap">
+      <h3>Graf bukti — klaim ↔ sumber</h3>
+      <svg class="graph-svg" id="graphSvg"></svg>
+      <div class="graph-cols">
+        <div><h4>Klaim dalam verdict (${(v.claims || []).length})</h4>${claimsHtml || '<p class="muted">Tidak ada klaim berbukti.</p>'}</div>
+        <div><h4>Bukti (${(job.evidence || []).length})</h4>${evHtml || '<p class="muted">Tidak ada bukti.</p>'}</div>
+      </div>
+      ${droppedHtml}
+    </div>`;
+}
+
+function drawGraphLines(job) {
+  const wrap = document.getElementById('graphWrap');
+  const svg = document.getElementById('graphSvg');
+  if (!wrap || !svg) return;
+  const v = job.verdict;
+  const wrapRect = wrap.getBoundingClientRect();
+  svg.setAttribute('width', wrapRect.width);
+  svg.setAttribute('height', wrapRect.height);
+  svg.setAttribute('viewBox', `0 0 ${wrapRect.width} ${wrapRect.height}`);
+  let lines = '';
+  (v.claims || []).forEach((c, i) => {
+    const from = wrap.querySelector(`[data-claim="${i}"]`);
+    if (!from) return;
+    const fr = from.getBoundingClientRect();
+    const x1 = fr.right - wrapRect.left;
+    const y1 = fr.top - wrapRect.top + fr.height / 2;
+    (c.evidenceIds || []).forEach(id => {
+      const to = wrap.querySelector(`[data-ev="${id}"]`);
+      if (!to) return;
+      const tr = to.getBoundingClientRect();
+      const x2 = tr.left - wrapRect.left;
+      const y2 = tr.top - wrapRect.top + tr.height / 2;
+      lines += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" />`;
+    });
+  });
+  svg.innerHTML = lines;
+}
+
 function render(job) {
   stepsEl.innerHTML = job.steps.map(s => `
     <div class="step ${s.status}">
       <span class="status">${STATUS_TEXT[s.status]}${s.ms ? ` · ${(s.ms/1000).toFixed(1)} dtk` : ''}</span>
       <span class="name">${LABELS[s.agent]}</span>
       ${s.summary ? `<div class="summary">${escapeHtml(s.summary)}</div>` : ''}
-      ${s.error ? `<div class="summary" style="color:#b91c1c">${escapeHtml(s.error)}</div>` : ''}
+      ${s.error ? `<div class="err">Error: ${escapeHtml(s.error)}</div>` : ''}
     </div>`).join('');
   if (job.status === 'done' && job.verdict) {
     const v = job.verdict;
-    const cls = v.verdict === 'BENAR' ? 'BENAR' : v.verdict === 'SALAH' ? 'SALAH' : 'BELUM';
+    const cls = verdictClass(v.verdict);
     const evById = Object.fromEntries((job.evidence || []).map(e => [e.id, e]));
     resultEl.innerHTML = `
       <div class="verdict ${cls}"><strong>Verdict: ${v.verdict}</strong> — keyakinan ${Math.round(v.confidence*100)}%</div>
       <p>${escapeHtml(v.reasoning || '')}</p>
+      ${renderGraph(job)}
       ${v.claims.map(c => `
         <div class="evidence"><strong>${escapeHtml(c.text)}</strong> — ${c.verdict}
           ${c.evidenceIds.map(id => evById[id] ? `
@@ -91,9 +203,9 @@ function render(job) {
             <a href="${escapeHtml(evById[id].url)}" target="_blank" rel="noopener">${escapeHtml(evById[id].title || evById[id].url)}</a>
             <span class="via">(${evById[id].via === 'fetch' ? 'teks artikel' : 'cuplikan pencarian — fetch diblokir'})</span>` : '').join('')}
         </div>`).join('')}
-      ${v.droppedClaims && v.droppedClaims.length ? `<p class="dropped">Dibuang otomatis (tanpa bukti): ${v.droppedClaims.map(escapeHtml).join('; ')}</p>` : ''}
       ${job.skeptic ? `<details><summary>Serangan Skeptic (${job.skeptic.challenges.length})</summary><pre>${escapeHtml(JSON.stringify(job.skeptic, null, 2))}</pre></details>` : ''}
       <p class="muted">Job ${job.id} · <a href="/api/jobs/${job.id}" target="_blank">lihat JSON mentah</a></p>`;
+    requestAnimationFrame(() => drawGraphLines(job));
   } else if (job.status === 'failed') {
     resultEl.innerHTML = `<p style="color:#b91c1c">Job gagal: ${escapeHtml(job.error || 'tidak diketahui')}</p>`;
   } else {
@@ -101,9 +213,28 @@ function render(job) {
   }
 }
 
-function escapeHtml(s) {
-  return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+window.addEventListener('resize', () => {
+  const svg = document.getElementById('graphSvg');
+  if (svg && window._lastJob) drawGraphLines(window._lastJob);
+});
+
+async function loadPastJobs() {
+  try {
+    const r = await fetch('/api/jobs');
+    const jobs = await r.json();
+    if (!jobs.length) { pastEl.innerHTML = '<h3>Job sebelumnya</h3><p class="muted">Belum ada job.</p>'; return; }
+    pastEl.innerHTML = '<h3>Job sebelumnya</h3><ul>' + jobs.slice().reverse().map(j => `
+      <li data-id="${j.id}"><span class="badge ${j.verdict ? verdictClass(j.verdict) : 'BELUM'}">${j.verdict || j.status}</span>${escapeHtml(j.claim)} <span class="muted">· ${new Date(j.createdAt).toLocaleString('id-ID')}</span></li>`).join('') + '</ul>';
+    pastEl.querySelectorAll('li').forEach(li => li.addEventListener('click', async () => {
+      const r2 = await fetch(`/api/jobs/${li.dataset.id}`);
+      const job = await r2.json();
+      window._lastJob = job;
+      render(job);
+      window.scrollTo({ top: stepsEl.offsetTop - 10, behavior: 'smooth' });
+    }));
+  } catch { pastEl.innerHTML = '<h3>Job sebelumnya</h3><p class="muted">Tidak bisa memuat daftar job.</p>'; }
 }
+loadPastJobs();
 
 let es = null;
 form.addEventListener('submit', async (e) => {
@@ -111,6 +242,7 @@ form.addEventListener('submit', async (e) => {
   const claim = claimEl.value.trim();
   if (!claim) return;
   submitBtn.disabled = true;
+  startTimer();
   stepsEl.innerHTML = '<p class="muted">Memulai job…</p>';
   resultEl.innerHTML = '';
   if (es) es.close();
@@ -120,20 +252,30 @@ form.addEventListener('submit', async (e) => {
     body: JSON.stringify({ claim }),
   });
   const data = await res.json();
-  if (!res.ok) { resultEl.innerHTML = `<p style="color:#b91c1c">${escapeHtml(data.error || 'gagal membuat job')}</p>`; submitBtn.disabled = false; return; }
-  es = new EventSource(`/api/jobs/${data.id}/events`);
-  es.onmessage = (ev) => {
-    const job = JSON.parse(ev.data);
+  if (!res.ok) { resultEl.innerHTML = `<p style="color:#b91c1c">${escapeHtml(data.error || 'gagal membuat job')}</p>`; submitBtn.disabled = false; stopTimer(); return; }
+  // Server mengirim event bernama ("step"/"done"/"error"), bukan pesan default —
+  // onmessage saja tidak pernah terpanggil, jadi dengarkan ketiganya.
+  const onJob = (job) => {
+    window._lastJob = job;
     render(job);
-    if (job.status === 'done' || job.status === 'failed') { es.close(); submitBtn.disabled = false; }
+    if (job.status === 'done' || job.status === 'failed') {
+      if (es) es.close();
+      submitBtn.disabled = false;
+      stopTimer();
+      loadPastJobs();
+    }
   };
+  es = new EventSource(`/api/jobs/${data.id}/events`);
+  es.addEventListener('step', (ev) => onJob(JSON.parse(ev.data)));
+  es.addEventListener('done', (ev) => onJob(JSON.parse(ev.data)));
+  es.addEventListener('error', (ev) => onJob(JSON.parse(ev.data)));
+  es.onmessage = (ev) => onJob(JSON.parse(ev.data));
   es.onerror = async () => {
-    // Fallback: poll once if SSE drops.
+    // Fallback: poll sekali bila SSE putus.
     try {
       const r = await fetch(`/api/jobs/${data.id}`);
       const job = await r.json();
-      render(job);
-      if (job.status === 'done' || job.status === 'failed') { es.close(); submitBtn.disabled = false; }
+      onJob(job);
     } catch {}
   };
 });
