@@ -187,4 +187,6 @@ Catatan:
 
 ## 6. Status push
 
-- Push ke `origin master` — (diisi setelah push; bila gagal, catat di sini).
+- Push ke `origin master` — **BERHASIL** 5 Des 2026 ~05:20 WIB:
+  `3d5dbd4..dfaf27f master -> master` (GitHub opelphantom96/saksi-fact-checker).
+  Tree bersih. HEAD `dfaf27f`.
