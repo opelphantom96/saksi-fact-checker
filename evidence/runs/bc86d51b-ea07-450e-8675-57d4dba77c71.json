@@ -1,0 +1,237 @@
+{
+  "id": "bc86d51b-ea07-450e-8675-57d4dba77c71",
+  "claim": "Joko Widodo masih menjadi presiden Indonesia pada Desember 2026",
+  "lang": "id",
+  "createdAt": "2026-12-03T09:28:02.740Z",
+  "status": "done",
+  "steps": [
+    {
+      "agent": "retriever",
+      "status": "done",
+      "startedAt": "2026-12-03T09:28:02.758Z",
+      "endedAt": "2026-12-03T09:28:07.030Z",
+      "ms": 4272,
+      "summary": "10 sumber dari 3 query (Joko Widodo masih menjadi presiden Indonesia pada Desember 2026 | cek fakta Joko Widodo masih menjadi presiden Indonesia pada Desember 2026 | hoaks Joko Widodo masih menjadi presiden Indonesia pada Desember 2026)"
+    },
+    {
+      "agent": "extractor",
+      "status": "done",
+      "startedAt": "2026-12-03T09:28:07.038Z",
+      "endedAt": "2026-12-03T09:28:52.109Z",
+      "ms": 45071,
+      "summary": "8 bukti (3 fetch OK, 1 diblokir, 1 fallback snippet)"
+    },
+    {
+      "agent": "skeptic",
+      "status": "done",
+      "startedAt": "2026-12-03T09:28:52.111Z",
+      "endedAt": "2026-12-03T09:30:27.772Z",
+      "ms": 95661,
+      "summary": "2 serangan, 2 penjelasan alternatif"
+    },
+    {
+      "agent": "judge",
+      "status": "done",
+      "startedAt": "2026-12-03T09:30:27.774Z",
+      "endedAt": "2026-12-03T09:31:10.556Z",
+      "ms": 42782,
+      "summary": "Verdict: SALAH (keyakinan 95%, 4 klaim berbukti, 2 dibuang)"
+    }
+  ],
+  "searchResults": [
+    {
+      "title": "Laman Resmi Presiden Republik Indonesia • Presiden RI",
+      "url": "https://presidenri.go.id/",
+      "snippet": "Laman resmi Presiden Republik Indonesia. Menyajikan kabar dan dokumentasi kepresidenan teraktual.",
+      "siteName": "presidenri.go.id"
+    },
+    {
+      "title": "Joko Widodo",
+      "url": "https://id.wikipedia.org/wiki/Joko_Widodo",
+      "snippet": "Joko Widodo ( Indonesia: [ dʒɔkɔ widɔdɔ]; lahir 21 Juni 1961), lebih dikenal sebagai Jokowi adalah politikus dan pengusaha Indonesia yang menjabat sebagai Presiden Indonesia ketujuh dari tahun 2014",
+      "siteName": "id.wikipedia.org",
+      "date": "2026-11-09T13:31:58Z"
+    },
+    {
+      "title": "Jokowi dan Tiket Sekali Jalan ke Istana",
+      "url": "https://simpulrakyat.co.id/2026/11/jokowi-dan-tiket-sekali-jalan-ke-istana.html",
+      "snippet": "Gibran bisa menjadi jembatan untuk menjaga pengaruh setelah masa kepresidenan berakhir. Selama anaknya berada di lingkaran kekuasaan, Jokowi masih memiliki jalan untuk menjangkau pemerintahan Prabowo.",
+      "siteName": "simpulrakyat.co.id",
+      "date": "2026-11-15T13:09:46Z"
+    },
+    {
+      "title": "Daftar Presiden Indonesia",
+      "url": "https://id.wikipedia.org/wiki/Daftar_Presiden_RI",
+      "snippet": "| 0 7 | Joko Widodo | 01961-06-21 21 Juni 1961 | 7004194790000000000♠ 53 tahun, 121 hari 02014-10-20 20 Oktober 2014 | 7004231320000000000♠ 63 tahun, 121 hari 02024-10-20 20 Oktober 2024 |",
+      "siteName": "id.wikipedia.org",
+      "date": "2026-11-12T15:05:40Z"
+    },
+    {
+      "title": "Bareskrim Polri menyatakan masih mengkaji kemungkinan untuk memanggil Presiden Ke-7 ...",
+      "url": "https://www.instagram.com/p/DgeGF5DSn4B/",
+      "snippet": "Bareskrim Polri memeriksa ajudan Presiden ke-7 RI Joko Widodo (Jokowi), AKBP Syarif M Fitriansyah, sebagai saksi dalam kasus dugaan makar. Hal ...",
+      "siteName": "www.instagram.com"
+    },
+    {
+      "title": "🔥 **PRABOWO BERTEMU JOKOWI, PROF MURADI KHAWATIR PRESIDEN MASUK ...",
+      "url": "https://www.instagram.com/reel/DgeYxjVz7rv/",
+      "snippet": "!** Pertemuan Prabowo dan Jokowi pada Selasa malam, 1 Desember 2026, menjadi sorotan. Prof Muradi menyampaikan kekhawatirannya agar Presiden ...",
+      "siteName": "www.instagram.com"
+    },
+    {
+      "title": "Kasihan Jokowi",
+      "url": "https://nasional.kompas.com/read/2026/12/03/12050091/kasihan-jokowi?source=wp_terkini",
+      "snippet": "Kasihan Jokowi Kompas.com, 3 Desember 2026, Desember 2026, Jokowi tersenyum. dan sejumlah pengurus Partai Solidaritas Indonesia (PSI). ...",
+      "siteName": "nasional.kompas.com",
+      "date": "4 hours ago"
+    },
+    {
+      "title": "Presiden ke-7 RI Joko Widodo (Jokowi) masih menjalani aktivitasnya di Solo hingga Jakarta ...",
+      "url": "https://www.facebook.com/tribunnews/posts/presiden-ke-7-ri-joko-widodo-jokowi-masih-menjalani-aktivitasnya-di-solo-hingga-/1600807375428699/",
+      "snippet": "Berdasarkan pantauan TribunSolo.com pada 1 Desember 2026, Jokowi masih menerima warga yang datang untuk bertemu dan berfoto bersama.",
+      "siteName": "www.facebook.com"
+    },
+    {
+      "title": "Susah Disingkirkan, Budi Arie Tegaskan Jokowi Masih Punya Basis Kuat",
+      "url": "https://landaknews.id/2026/11/14/susah-disingkirkan-budi-arie-tegaskan-jokowi-masih-punya-basis-kuat",
+      "snippet": "Jokowi Masih Punya Basis Kuat\nJokowi, Budi Arie, dan Prabowo.\n**LANDAKNEWS.ID, JAKARTA** — Ketua Umum relawan Projo, Budi Arie Setiadi, menilai pengaruh politik Presiden ke-7 RI Joko Widodo",
+      "siteName": "landaknews.id",
+      "date": "2026-11-14T00:00:00Z"
+    },
+    {
+      "title": "Apa Artinya bagi Gibran dan Kaesang?",
+      "url": "https://cna.id/indonesia/jokowi-psi-gibran-kaesang-2029-51406",
+      "snippet": "sejak\n\nPengumuman Jokowi soal keanggotaannya di PSI disampaikan hampir dua tahun setelah hubungannya dengan Partai Demokrasi Indonesia Perjuangan (PDI-P) secara resmi berakhir pada Desember 2024.",
+      "siteName": "cna.id",
+      "date": "2026-09-30T09:47:31Z"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "ev-1",
+      "url": "https://presidenri.go.id/",
+      "title": "Laman Resmi Presiden Republik Indonesia • Presiden RI",
+      "quote": "Laman resmi Presiden Republik Indonesia. Menyajikan kabar dan dokumentasi kepresidenan teraktual.",
+      "via": "snippet",
+      "fetchedAt": "2026-12-03T09:28:16.422Z"
+    },
+    {
+      "id": "ev-2-1",
+      "url": "https://id.wikipedia.org/wiki/Joko_Widodo",
+      "title": "Joko Widodo - Wikipedia bahasa Indonesia, ensiklopedia bebas",
+      "quote": "**Masa jabatan** 20 Oktober 2014 (2014-10-20) – 20 Oktober 2024 (2024-10-20)",
+      "via": "fetch",
+      "fetchedAt": "2026-12-03T09:28:16.422Z"
+    },
+    {
+      "id": "ev-2-2",
+      "url": "https://id.wikipedia.org/wiki/Joko_Widodo",
+      "title": "Joko Widodo - Wikipedia bahasa Indonesia, ensiklopedia bebas",
+      "quote": "Joko Widodo ... adalah politikus dan pengusaha Indonesia yang menjabat sebagai Presiden Indonesia ketujuh dari tahun 2014 sampai 2024.",
+      "via": "fetch",
+      "fetchedAt": "2026-12-03T09:28:16.422Z"
+    },
+    {
+      "id": "ev-2-3",
+      "url": "https://id.wikipedia.org/wiki/Joko_Widodo",
+      "title": "Joko Widodo - Wikipedia bahasa Indonesia, ensiklopedia bebas",
+      "quote": "Pengganti | Prabowo Subianto",
+      "via": "fetch",
+      "fetchedAt": "2026-12-03T09:28:16.422Z"
+    },
+    {
+      "id": "ev-3-4",
+      "url": "https://www.simpulrakyat.co.id/2026/11/jokowi-dan-tiket-sekali-jalan-ke-istana.html",
+      "title": "Jokowi dan Tiket Sekali Jalan ke Istana - Simpul Rakyat",
+      "quote": "Ketika ikut mengantarkan Prabowo Subianto memenangi Pilpres 2024, Jokowi mungkin merasa tidak benar-benar meninggalkan kekuasaan. Ia hanya berpindah tempat. Tidak lagi duduk di kursi presiden, tetapi masih punya orang di dalam Istana.",
+      "via": "fetch",
+      "fetchedAt": "2026-12-03T09:28:34.710Z"
+    },
+    {
+      "id": "ev-3-5",
+      "url": "https://www.simpulrakyat.co.id/2026/11/jokowi-dan-tiket-sekali-jalan-ke-istana.html",
+      "title": "Jokowi dan Tiket Sekali Jalan ke Istana - Simpul Rakyat",
+      "quote": "Reuters, mengutip dua sumber yang mengetahui pemikiran Jokowi, melaporkan bahwa mantan presiden itu kecewa karena Prabowo dan anggota koalisinya tidak menunjukkan dukungan ketika persoalan persyaratan pendidikan Gibran mencuat.",
+      "via": "fetch",
+      "fetchedAt": "2026-12-03T09:28:34.710Z"
+    },
+    {
+      "id": "ev-3-6",
+      "url": "https://www.simpulrakyat.co.id/2026/11/jokowi-dan-tiket-sekali-jalan-ke-istana.html",
+      "title": "Jokowi dan Tiket Sekali Jalan ke Istana - Simpul Rakyat",
+      "quote": "Pada 12 November 2026, Gibran menyerahkan surat pengunduran diri kepada MPR. Prabowo menerima keputusan itu. Jabatan wakil presiden pun dinyatakan kosong, sementara MPR menjadwalkan pemilihan pengganti pada 2 Desember.",
+      "via": "fetch",
+      "fetchedAt": "2026-12-03T09:28:34.710Z"
+    },
+    {
+      "id": "ev-4-7",
+      "url": "https://id.wikipedia.org/wiki/Daftar_Presiden_RI",
+      "title": "Daftar Presiden Indonesia - Wikipedia bahasa Indonesia, ensiklopedia bebas",
+      "quote": "Sejak tahun 2004, presiden dan wakil presiden dipilih langsung oleh rakyat dengan masa jabatan 5 tahun untuk setiap periode. Setelah 2 kali terpilih oleh rakyat, seorang presiden tidak diizinkan untuk melakukan pencalonan diri lagi.",
+      "via": "fetch",
+      "fetchedAt": "2026-12-03T09:28:47.357Z"
+    }
+  ],
+  "skeptic": {
+    "challenges": [
+      {
+        "point": "Masa jabatan Joko Widodo sebagai presiden Indonesia berakhir pada 20 Oktober 2024, berdasarkan kutipan dari Wikipedia.",
+        "severity": "tinggi"
+      },
+      {
+        "point": "Tidak ada bukti yang menunjukkan bahwa Joko Widodo akan menjadi presiden Indonesia setelah 2024. Kutipan dari Simpul Rakyat mentioning 2026 adalah prediksi atau spekulasi, bukan bukti yang pasti.",
+        "severity": "tinggi"
+      }
+    ],
+    "alternativeExplanations": [
+      "Joko Widodo mungkin akan menjadi presiden Indonesia lagi setelah 2024, tetapi ini adalah spekulasi dan tidak ada bukti yang pasti.",
+      "Ada kemungkinan bahwa Joko Widodo akan menjadi presiden Indonesia lagi, tetapi ini adalah prediksi dan tidak ada bukti yang pasti."
+    ],
+    "missingEvidence": [
+      "Bukti yang menunjukkan bahwa Joko Widodo akan menjadi presiden Indonesia setelah 2024."
+    ]
+  },
+  "verdict": {
+    "verdict": "SALAH",
+    "confidence": 0.95,
+    "reasoning": "Bukti yang diberikan secara konsisten menunjukkan bahwa masa jabatan Joko Widodo sebagai Presiden Indonesia berakhir pada 20 Oktober 2024. Kutipan dari Wikipedia menyebutkan masa jabatan 2014–2024 dan penggantinya adalah Prabowo Subianto. Bukti lain (Simpul Rakyat) menyebut Jokowi sebagai 'mantan presiden' pada konteks 2026, sehingga tidak mendukung klaim bahwa ia masih menjabat pada Desember 2026. Tidak ada bukti yang menunjukkan perpanjangan jabatan atau terpilihnya kembali Jokowi setelah 2024. Oleh karena itu, klaim bahwa Joko Widodo masih menjadi presiden Indonesia pada Desember 2026 adalah SALAH.",
+    "claims": [
+      {
+        "text": "Masa jabatan Joko Widodo sebagai Presiden Indonesia berakhir pada 20 Oktober 2024.",
+        "verdict": "BENAR",
+        "evidenceIds": [
+          "ev-2-1",
+          "ev-2-2"
+        ]
+      },
+      {
+        "text": "Prabowo Subianto adalah pengganti Joko Widodo sebagai Presiden Indonesia.",
+        "verdict": "BENAR",
+        "evidenceIds": [
+          "ev-2-3"
+        ]
+      },
+      {
+        "text": "Pada November 2026, Joko Widodo disebut sebagai mantan presiden, bukan presiden aktif.",
+        "verdict": "BENAR",
+        "evidenceIds": [
+          "ev-3-5"
+        ]
+      },
+      {
+        "text": "Joko Widodo masih menjadi presiden Indonesia pada Desember 2026.",
+        "verdict": "SALAH",
+        "evidenceIds": [
+          "ev-2-1",
+          "ev-2-2",
+          "ev-2-3",
+          "ev-3-5"
+        ]
+      }
+    ],
+    "droppedClaims": [
+      "Joko Widodo mungkin akan menjadi presiden Indonesia lagi setelah 2024, tetapi ini adalah spekulasi dan tidak ada bukti yang pasti.",
+      "Tidak ada bukti yang menunjukkan bahwa Joko Widodo akan menjadi presiden Indonesia setelah 2024."
+    ]
+  }
+}
