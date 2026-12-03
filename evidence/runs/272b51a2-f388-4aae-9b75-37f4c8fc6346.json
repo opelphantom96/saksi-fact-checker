@@ -1,0 +1,252 @@
+{
+  "id": "272b51a2-f388-4aae-9b75-37f4c8fc6346",
+  "claim": "Indonesia merdeka pada 17 Agustus 1945",
+  "lang": "id",
+  "createdAt": "2026-12-03T21:31:58.704Z",
+  "status": "done",
+  "steps": [
+    {
+      "agent": "retriever",
+      "status": "done",
+      "startedAt": "2026-12-03T21:31:58.708Z",
+      "endedAt": "2026-12-03T21:32:11.448Z",
+      "ms": 12741,
+      "summary": "10 sumber dari 3 query (Indonesia merdeka pada 17 Agustus 1945 | cek fakta Indonesia merdeka pada 17 Agustus 1945 | hoaks Indonesia merdeka pada 17 Agustus 1945)"
+    },
+    {
+      "agent": "extractor",
+      "status": "done",
+      "startedAt": "2026-12-03T21:32:11.452Z",
+      "endedAt": "2026-12-03T21:32:53.641Z",
+      "ms": 42189,
+      "summary": "8 bukti (4 fetch OK, 0 diblokir, 0 fallback snippet; lane tokenlab)"
+    },
+    {
+      "agent": "skeptic",
+      "status": "done",
+      "startedAt": "2026-12-03T21:32:53.646Z",
+      "endedAt": "2026-12-03T21:33:57.145Z",
+      "ms": 63499,
+      "summary": "6 serangan, 3 penjelasan alternatif (lane tokenlab)"
+    },
+    {
+      "agent": "judge",
+      "status": "done",
+      "startedAt": "2026-12-03T21:33:57.170Z",
+      "endedAt": "2026-12-03T21:34:06.449Z",
+      "ms": 9279,
+      "summary": "Verdict: BENAR (keyakinan 90%, 1 klaim berbukti, 14 dibuang; lane tokenlab)"
+    }
+  ],
+  "searchResults": [
+    {
+      "title": "Rangkaian Peristiwa 17 Agustus 1945 Lengkap",
+      "url": "https://www.cnnindonesia.com/edukasi/20230809135549-569-983884/rangkaian-peristiwa-17-agustus-1945-lengkap",
+      "snippet": "Hatta memproklamasikan kemerdekaan Indonesia di Jalan Pegangsaan Timur No. 56, Jakarta Pusat pada 17 Agustus 1945 pukul 10.00 WIB.",
+      "siteName": "www.cnnindonesia.com",
+      "date": "Aug 17, 2023"
+    },
+    {
+      "title": "Proklamasi Kemerdekaan Indonesia",
+      "url": "https://id.wikipedia.org/wiki/Proklamasi_Kemerdekaan_Indonesia",
+      "snippet": "17 Agustus 1945, di kediaman Soekarno, Jalan Pegangsaan Timur 56 telah hadir antara lain Soewirjo, Wilopo, Gafar Pringgodigdo, Mohammad Tabrani, dan Trimurti. Acara dimulai pada pukul 10.00 dengan",
+      "siteName": "id.wikipedia.org",
+      "date": "2026-09-18T02:41:53Z"
+    },
+    {
+      "title": "Sejarah Hari Ini: 17 Agustus, Indonesia Merdeka dan 8 Fakta Menarik Seputar Proklamasi",
+      "url": "https://timesindonesia.co.id/peristiwa-nasional/364592/sejarah-hari-ini-17-agustus-indonesia-merdeka-dan-8-fakta-menarik-seputar-proklamasi",
+      "snippet": "empat tahun, Indonesia akhirnya meraih kemerdekaanya, dan menjadi bangsa yang berdaulat.\nPada 17 Agustus 1945 pukul 10.00 WIB. Deklarasi kemerdekaan itu berlangsung di depan halaman rumah",
+      "siteName": "timesindonesia.co.id",
+      "date": "2021-08-17T04:36:28Z"
+    },
+    {
+      "title": "File:Indonesia declaration of independence 17 August 1945.jpg - Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Indonesia_declaration_of_independence_17_August_1945.jpg",
+      "snippet": "Soekarno (Bung Karno) didampingi Drs. Mohammad Hatta (Bung Hatta) sedang memproklamasikan Kemerdekaan Indonesia pada hari Jum'at tanggal 17 Agustus 1945 jam ...",
+      "siteName": "commons.wikimedia.org"
+    },
+    {
+      "title": "Sejarah Singkat Hari Kemerdekaan Indonesia 17 Agustus 1945",
+      "url": "https://sarolangunkab.go.id/artikel/baca/sejarah-singkat-hari-kemerdekaan-indonesia-17-agustus-1945",
+      "snippet": "Pada tanggal 17 Agustus 1945, teks Proklamasi kemerdekaan Indonesia mulai dibacakan oleh Ir. Soekarno didampingi Mohammad Hatta pada pukul 10.00 di serambi ...",
+      "siteName": "sarolangunkab.go.id"
+    },
+    {
+      "title": "Peristiwa Proklamasi 17 Agustus 1945 Kemerdekaan RI",
+      "url": "https://detik.com/edu/detikpedia/d-6865523/peristiwa-proklamasi-17-agustus-1945-kemerdekaan-ri",
+      "snippet": "Nah, itu dia suasana peristiwa proklamasi kemerdekaan Republik Indonesia pada 17 Agustus 1945. Kini, pascapandemi, upacara HUT ke-78 RI sudah dapat kembali",
+      "siteName": "detik.com",
+      "date": "2023-08-08T23:30:00Z"
+    },
+    {
+      "title": "Membuka Catatan Sejarah: Detik-Detik Proklamasi, 17 Agustus 1945 | Sekretariat Negara",
+      "url": "https://setneg.go.id/baca/index/membuka_catatan_sejarah_detik_detik_proklamasi_17_agustus_1945",
+      "snippet": "Tanggal 15 Agustus 1945, kira-kira pukul 22.00, di Jalan Pegangsaan Timur No. 56 Jakarta, tempat kediaman Bung Karno, berlangsung perdebatan serius antara sekelompok pemuda dengan Bung Karno mengenai",
+      "siteName": "setneg.go.id"
+    },
+    {
+      "title": "Sejarah Singkat Kemerdekaan Republik Indonesia 17 Agustus 1945",
+      "url": "https://www.detik.com/bali/berita/d-8038711/sejarah-singkat-kemerdekaan-republik-indonesia-17-agustus-1945",
+      "snippet": "Pada 17 Agustus 1945, Republik Indonesia menerima kabar bahwa Jepang telah menyerah tanpa syarat kepada Sekutu setelah dua kota besarnya, ...",
+      "siteName": "www.detik.com",
+      "date": "Aug 1, 2025"
+    },
+    {
+      "title": "17 Agustus 1945: Proklamasi Kemerdekaan Indonesia",
+      "url": "https://museumpendidikannasional.upi.edu/17-agustus-1945-proklamasi-kemerdekaan-indonesia",
+      "snippet": "Setelah melalui perdebatan yang panjang mengenai waktu dan cara menyatakan kemerdekaan, Soekarno, Mohammad Hatta, dan Ahmad Soebardjo merumuskan naskah Proklamasi di kediaman Laksamana Tadashi",
+      "siteName": "museumpendidikannasional.upi.edu",
+      "date": "2026-08-18T06:44:42Z"
+    },
+    {
+      "title": "Hari Ini dalam Sejarah: Proklamasi Kemerdekaan Indonesia 17 Agustus 1945",
+      "url": "https://nasional.kompas.com/read/2019/08/17/08423421/hari-ini-dalam-sejarah-proklamasi-kemerdekaan-indonesia-17-agustus-1945",
+      "snippet": "1945.\nPada hari itu, Indonesia memprolamirkan kemerdekaannya di Jalan Pegangsaan Timur, Jakarta Pusat.\nSuasana haru dan bahagia mewarnai saat Ir Soekarno membacakan teks",
+      "siteName": "nasional.kompas.com",
+      "date": "2019-08-17T01:42:34Z"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "ev-1-0",
+      "url": "https://www.cnnindonesia.com/edukasi/20230809135549-569-983884/rangkaian-peristiwa-17-agustus-1945-lengkap",
+      "title": "Rangkaian Peristiwa 17 Agustus 1945 Lengkap",
+      "quote": "Sejarah proklamasi kemerdekaan Indonesia pada 17 Agustus 1945 tersusun dari beberapa peristiwa.",
+      "via": "fetch",
+      "fetchedAt": "2026-12-03T21:32:53.641Z"
+    },
+    {
+      "id": "ev-1-1",
+      "url": "https://www.cnnindonesia.com/edukasi/20230809135549-569-983884/rangkaian-peristiwa-17-agustus-1945-lengkap",
+      "title": "Rangkaian Peristiwa 17 Agustus 1945 Lengkap",
+      "quote": "Setelah seluruh persiapan selesai, Soekarno dan Moh. Hatta memproklamasikan kemerdekaan Indonesia di Jalan Pegangsaan Timur No. 56, Jakarta Pusat pada 17 Agustus 1945 pukul 10.00 WIB.",
+      "via": "fetch",
+      "fetchedAt": "2026-12-03T21:32:53.641Z"
+    },
+    {
+      "id": "ev-2-2",
+      "url": "https://id.wikipedia.org/wiki/Proklamasi_Kemerdekaan_Indonesia",
+      "title": "Proklamasi Kemerdekaan Indonesia - Wikipedia bahasa Indonesia, ensiklopedia bebas",
+      "quote": "Proklamasi Kemerdekaan Indonesia dibacakan oleh Soekarno dengan didampingi oleh Mohammad Hatta pada pukul 10:00 Waktu Standar Tokyo hari Jumat, 17 Agustus 1945[a] di sebuah rumah di Jalan Pegangsaan Timur No. 56, Jakarta Pusat.",
+      "via": "fetch",
+      "fetchedAt": "2026-12-03T21:32:53.641Z"
+    },
+    {
+      "id": "ev-2-3",
+      "url": "https://id.wikipedia.org/wiki/Proklamasi_Kemerdekaan_Indonesia",
+      "title": "Proklamasi Kemerdekaan Indonesia - Wikipedia bahasa Indonesia, ensiklopedia bebas",
+      "quote": "Pada tahun 2005, Belanda menyatakan bahwa mereka telah memutuskan untuk menerima secara de facto tanggal 17 Agustus 1945 sebagai tanggal kemerdekaan Indonesia.",
+      "via": "fetch",
+      "fetchedAt": "2026-12-03T21:32:53.641Z"
+    },
+    {
+      "id": "ev-2-4",
+      "url": "https://id.wikipedia.org/wiki/Proklamasi_Kemerdekaan_Indonesia",
+      "title": "Proklamasi Kemerdekaan Indonesia - Wikipedia bahasa Indonesia, ensiklopedia bebas",
+      "quote": "Tanggal Proklamasi Kemerdekaan Indonesia ditetapkan sebagai hari libur nasional melalui keputusan pemerintah yang dikeluarkan pada tanggal 18 Juni 1946.",
+      "via": "fetch",
+      "fetchedAt": "2026-12-03T21:32:53.641Z"
+    },
+    {
+      "id": "ev-3-5",
+      "url": "https://timesindonesia.co.id/peristiwa-nasional/364592/sejarah-hari-ini-17-agustus-indonesia-merdeka-dan-8-fakta-menarik-seputar-proklamasi",
+      "title": "Sejarah Hari Ini: 17 Agustus, Indonesia Merdeka dan 8 Fakta Menarik Seputar Proklamasi",
+      "quote": "Pada 17 Agustus 1945 pukul 10.00 WIB. Deklarasi kemerdekaan itu berlangsung di depan halaman rumah Soekarno di Jalan. Pegangsaan Timur No. 56, dalam suasana yang begitu khidmat.",
+      "via": "fetch",
+      "fetchedAt": "2026-12-03T21:32:53.641Z"
+    },
+    {
+      "id": "ev-3-6",
+      "url": "https://timesindonesia.co.id/peristiwa-nasional/364592/sejarah-hari-ini-17-agustus-indonesia-merdeka-dan-8-fakta-menarik-seputar-proklamasi",
+      "title": "Sejarah Hari Ini: 17 Agustus, Indonesia Merdeka dan 8 Fakta Menarik Seputar Proklamasi",
+      "quote": "Dan pada 17 Agustus 1945, jam 10, teks Proklamasi itu dibacakan. Indonesia Merdeka.",
+      "via": "fetch",
+      "fetchedAt": "2026-12-03T21:32:53.641Z"
+    },
+    {
+      "id": "ev-3-7",
+      "url": "https://timesindonesia.co.id/peristiwa-nasional/364592/sejarah-hari-ini-17-agustus-indonesia-merdeka-dan-8-fakta-menarik-seputar-proklamasi",
+      "title": "Sejarah Hari Ini: 17 Agustus, Indonesia Merdeka dan 8 Fakta Menarik Seputar Proklamasi",
+      "quote": "17 Agustus menjadi tanggal bersejarah bagi Indonesia. Setelah dijajah Belanda selama ratusan tahun dan menjalani penderitaan pedih dari Jepang selama empat tahun, Indonesia akhirnya meraih kemerdekaanya, dan menjadi bangsa yang berdaulat.",
+      "via": "fetch",
+      "fetchedAt": "2026-12-03T21:32:53.641Z"
+    }
+  ],
+  "skeptic": {
+    "lane": "tokenlab",
+    "challenges": [
+      {
+        "point": "Klaim 'Indonesia merdeka pada 17 Agustus 1945' mencampuradukkan peristiwa proklamasi (deklarasi sepihak) dengan pengakuan kedaulatan. Proklamasi bukan sama dengan 'merdeka' secara hukum internasional; kedaulatan Indonesia baru diakui Belanda lewat Konferensi Meja Bundar 1949, sehingga 'merdeka' pada 1945 masih diperdebatkan secara yuridis.",
+        "severity": "tinggi"
+      },
+      {
+        "point": "Bukti yang dikumpulkan hanya membuktikan adanya pembacaan teks proklamasi, bukan bahwa seluruh Indonesia 'merdeka' pada hari itu. Banyak wilayah masih diduduki Jepang, dan kekuasaan Republik belum efektif di seluruh Nusantara.",
+        "severity": "tinggi"
+      },
+      {
+        "point": "Sumber utama adalah media berita dan Wikipedia, bukan dokumen arsip primer (teks proklamasi asli, catatan pemerintah, arsip kolonial). Ketergantungan pada sumber sekunder melemahkan klaim faktual.",
+        "severity": "sedang"
+      },
+      {
+        "point": "Terdapat inkonsistensi zona waktu: ev-2-2 menyebut 'Waktu Standar Tokyo' sedangkan sumber lain menyebut WIB, menunjukkan detail peristiwa tidak sepenuhnya konsisten dan perlu verifikasi.",
+        "severity": "rendah"
+      },
+      {
+        "point": "ev-2-3 justru menyebut Belanda baru menerima secara de facto pada 2005 — ini mengindikasikan ketiadaan pengakuan internasional pada 1945, yang melemahkan narasi 'merdeka' pada tanggal tersebut.",
+        "severity": "sedang"
+      },
+      {
+        "point": "Klaim bersifat ambigu: 'merdeka' bisa berarti deklarasi, pengakuan de facto, pengakuan de jure, atau kedaulatan efektif. Tanpa pendefinisian, klaim tidak dapat dinilai secara tunggal.",
+        "severity": "sedang"
+      }
+    ],
+    "alternativeExplanations": [
+      "17 Agustus 1945 lebih tepat disebut tanggal proklamasi/deklarasi kemerdekaan, bukan tanggal berdirinya kedaulatan negara yang diakui secara internasional.",
+      "Kemerdekaan Indonesia dapat dipandang sebagai proses bertahap: proklamasi 1945, pengakuan de facto 1946-1949, dan pengakuan kedaulatan penuh melalui KMB 1949.",
+      "Tanggal 17 Agustus bisa jadi konstruksi simbolik nasional yang ditetapkan sebagai hari libur (ev-2-4) untuk memperkuat identitas bangsa, bukan cerminan tunggal realitas hukum saat itu."
+    ],
+    "missingEvidence": [
+      "Teks proklamasi asli dan dokumentasi arsip primer 1945.",
+      "Dokumen hukum internasional yang mengakui kedaulatan Indonesia per 17 Agustus 1945.",
+      "Bukti efektivitas kekuasaan Republik di seluruh wilayah Indonesia pada Agustus 1945.",
+      "Klarifikasi status wilayah yang masih diduduki Jepang/Sekutu pasca-proklamasi.",
+      "Sumber akademik sejarah yang membahas perdebatan tanggal kemerdekaan secara kritis."
+    ]
+  },
+  "verdict": {
+    "verdict": "BENAR",
+    "confidence": 0.9,
+    "reasoning": "Klaim 'Indonesia merdeka pada 17 Agustus 1945' didukung secara konsisten oleh beberapa bukti yang menyatakan bahwa proklamasi kemerdekaan Indonesia dibacakan pada 17 Agustus 1945. Meskipun Skeptic mengangkat perdebatan yuridis mengenai pengakuan kedaulatan, bukti yang ada secara eksplisit menyebut tanggal tersebut sebagai kemerdekaan Indonesia, termasuk pernyataan bahwa Indonesia Merdeka pada 17 Agustus 1945. Dalam konteks klaim ini, 'merdeka' merujuk pada proklamasi kemerdekaan yang secara faktual terjadi pada tanggal tersebut, bukan pada pengakuan internasional. Oleh karena itu, klaim dapat dinilai BENAR berdasarkan bukti yang diberikan.",
+    "claims": [
+      {
+        "text": "Indonesia merdeka pada 17 Agustus 1945",
+        "verdict": "BENAR",
+        "evidenceIds": [
+          "ev-1-1",
+          "ev-2-2",
+          "ev-3-5",
+          "ev-3-6"
+        ]
+      }
+    ],
+    "droppedClaims": [
+      "Skeptic mengangkat perdebatan yuridis mengenai pengakuan kedaulatan",
+      "Skeptic menyatakan bukti hanya membuktikan pembacaan teks proklamasi",
+      "Skeptic meragukan kredibilitas sumber sekunder",
+      "Skeptic menyoroti inkonsistensi zona waktu",
+      "Skeptic menyebut ev-2-3 melemahkan narasi merdeka",
+      "Skeptic menyatakan klaim ambigu",
+      "Penjelasan alternatif tentang proklamasi vs kedaulatan",
+      "Penjelasan alternatif tentang kemerdekaan bertahap",
+      "Penjelasan alternatif tentang konstruksi simbolik",
+      "Bukti yang hilang: teks proklamasi asli",
+      "Bukti yang hilang: dokumen hukum internasional",
+      "Bukti yang hilang: bukti efektivitas kekuasaan",
+      "Bukti yang hilang: klarifikasi status wilayah",
+      "Bukti yang hilang: sumber akademik kritis"
+    ],
+    "lane": "tokenlab",
+    "retried": false
+  }
+}

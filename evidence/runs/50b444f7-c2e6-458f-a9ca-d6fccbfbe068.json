@@ -1,0 +1,246 @@
+{
+  "id": "50b444f7-c2e6-458f-a9ca-d6fccbfbe068",
+  "claim": "Vaksin COVID-19 mengandung microchip untuk melacak manusia",
+  "lang": "en",
+  "createdAt": "2026-12-03T21:38:34.882Z",
+  "status": "done",
+  "steps": [
+    {
+      "agent": "retriever",
+      "status": "done",
+      "startedAt": "2026-12-03T21:38:34.887Z",
+      "endedAt": "2026-12-03T21:38:42.202Z",
+      "ms": 7315,
+      "summary": "10 sumber dari 3 query (Vaksin COVID-19 mengandung microchip untuk melacak manusia | fact check Vaksin COVID-19 mengandung microchip untuk melacak manusia | is it true that Vaksin COVID-19 mengandung microchip untuk melacak manusia)"
+    },
+    {
+      "agent": "extractor",
+      "status": "done",
+      "startedAt": "2026-12-03T21:38:42.207Z",
+      "endedAt": "2026-12-03T21:38:57.583Z",
+      "ms": 15376,
+      "summary": "8 bukti (2 fetch OK, 2 diblokir, 3 fallback snippet; lane tokenlab)"
+    },
+    {
+      "agent": "skeptic",
+      "status": "done",
+      "startedAt": "2026-12-03T21:38:57.588Z",
+      "endedAt": "2026-12-03T21:39:00.578Z",
+      "ms": 2990,
+      "summary": "1 serangan, 2 penjelasan alternatif (lane cohere)"
+    },
+    {
+      "agent": "judge",
+      "status": "done",
+      "startedAt": "2026-12-03T21:39:00.583Z",
+      "endedAt": "2026-12-03T21:39:08.098Z",
+      "ms": 7515,
+      "summary": "Verdict: SALAH (keyakinan 98%, 4 klaim berbukti, 0 dibuang; lane tokenlab)"
+    }
+  ],
+  "searchResults": [
+    {
+      "title": "HOAX : Vaksin COVID-19 Mengandung Mikrocip Magnetis",
+      "url": "https://www.kemkes.go.id/id/hoax-vaksin-covid-19-mengandung-mikrocip-magnetis",
+      "snippet": "“Vaksin berisi protein, garam, lipid, pelarut, dan tidak mengandung logam. Jadi perlu dijelaskan bahwa berita itu hoax,” katanya. Lebih jauh ...",
+      "siteName": "www.kemkes.go.id",
+      "date": "May 28, 2021"
+    },
+    {
+      "title": "DISINFORMASI] Vaksin Covid-19 memiliki Chip yang dapat Melacak Keberadaan Orang yang Telah Disuntikan Vaksin",
+      "url": "https://www.komdigi.go.id/berita/pengumuman/detail/disinformasi-vaksin-covid-19-memiliki-chip-yang-dapat-melacak-keberadaan-orang-yang-telah-disuntikan-vaksin",
+      "snippet": "Covid-19 mengandung chip atau komponen yang mampu mendeteksi keberadaan orang setelah disuntikkan adalah berita bohong alias Hoaks.",
+      "siteName": "www.komdigi.go.id",
+      "date": "Jan 19, 2021"
+    },
+    {
+      "title": "Vaksin Covid-19 Punya Chip untuk Lacak Orang? Itu Disinformasi!",
+      "url": "https://www.komdigi.go.id/berita/pengumuman/detail/vaksin-covid-19-punya-chip-untuk-lacak-orang-itu-disinformasi",
+      "snippet": "Covid-19 mengandung chip atau komponen yang mampu mendeteksi keberadaan orang setelah disuntikkan adalah berita bohong alias Hoaks.",
+      "siteName": "www.komdigi.go.id"
+    },
+    {
+      "title": "Hoax: Vaksin COVID-19 Mengandung Chip Microelectronic",
+      "url": "https://staging.sukoharjokab.go.id/klinik-hoaks/hoax-vaksin-covid-19-mengandung-chip-microelectronic-1",
+      "snippet": "Fakta Sebenarnya: Klaim tersebut tidak benar. Berdasarkan penjelasan BPOM dan Kementerian Kesehatan RI, kandungan vaksin COVID-19 yang beredar ...",
+      "siteName": "staging.sukoharjokab.go.id",
+      "date": "Apr 20, 2026"
+    },
+    {
+      "title": "Keliru, Konten tentang Pemasangan Microchip Melalui Vaksinasi di Indonesia",
+      "url": "https://tempo.co/cekfakta/keliru-konten-tentang-pemasangan-microchip-melalui-vaksinasi-di-indonesia-348450",
+      "snippet": "akan digunakan oleh pemerintah atau elit global seperti Bill Gates untuk melacak warga. Kepala Lembaga Biologi Molekuler Eijkman saat itu, Amin Soebandrio, mengatakan bahwa vaksin COVID-19 yang",
+      "siteName": "tempo.co",
+      "date": "2024-05-22T10:41:48Z"
+    },
+    {
+      "title": "vaksin covid-19 memiliki chip yang dapat melacak keberadaan orang",
+      "url": "https://jalahoaks.jakarta.go.id/detail/HOAKS-Vaksin-Covid-19-Memiliki-Chip-yang-Dapat-Melacak-Keberadaan-Orang",
+      "snippet": "Covid-19 mengandung chip atau komponen yang mampu mendeteksi keberadaan orang setelah disuntikkan adalah berita bohong alias Hoaks.",
+      "siteName": "jalahoaks.jakarta.go.id"
+    },
+    {
+      "title": "HOAKS] Vaksinasi Bertujuan Memasukkan Mikrocip 666 ke Tubuh Manusia",
+      "url": "https://kompas.com/cekfakta/read/2022/07/20/154846382/hoaks-vaksinasi-bertujuan-memasukkan-mikrocip-666-ke-tubuh-manusia",
+      "snippet": "yang menyebut adanya mikrocip 666 yang dimasukkan ke dalam tubuh manusia melalui vaksin Covid-19, fungsinya untuk mengontrol manusia dan bukan untuk kesehatan.",
+      "siteName": "kompas.com",
+      "date": "2022-07-20T08:48:46Z"
+    },
+    {
+      "title": "Salah, Vaksin COVID-19 Tidak Mengandung Microchip Pelacak — Kalasuara",
+      "url": "https://kalasuara.com/id/cek-fakta/vaksin-covid-microchip-hoaks.html",
+      "snippet": "microchip untuk melacak orang yang disuntik.\nHasil periksaSalah\nKlaim bahwa vaksin COVID-19 menyisipkan microchip untuk melacak penerimanya kembali beredar di grup percakapan. Klaim ini **salah**",
+      "siteName": "kalasuara.com",
+      "date": "2026-06-25T02:00:00Z"
+    },
+    {
+      "title": "Kementerian Komunikasi dan Digital",
+      "url": "https://komdigi.go.id/berita/berita-hoaks/detail/disinformasi-vaksin-covid-19-memiliki-chip-yang-dapat-melacak-keberadaan-orang-yang-telah-disuntikan-vaksin",
+      "snippet": "Bicara Kementerian Komunikasi dan Informatika Dedy Permadi menyatakan bahwa informasi vaksin Covid-19 mengandung chip atau komponen yang mampu mendeteksi keberadaan orang setelah disuntikkan",
+      "siteName": "komdigi.go.id"
+    },
+    {
+      "title": "fakta mengenai vaksin KEBENARAN",
+      "url": "https://www.wa.gov.au/system/files/2021-11/C6106_GetTheFacts_Indonesian.pdf",
+      "snippet": "Vaksin COVID-19 dapat menyebabkan Anda terkena COVID-19. Sebuah microchip tidak akan muat melalui jarum vaksin Mitos ini didasarkan pada video palsu yang ...",
+      "siteName": "www.wa.gov.au"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "ev-1-0",
+      "url": "https://www.kemkes.go.id/id/hoax-vaksin-covid-19-mengandung-mikrocip-magnetis",
+      "title": "HOAX : Vaksin COVID-19 Mengandung Mikrocip Magnetis",
+      "quote": "Baru-baru ini beredar narasi yang menyebutkan vaksin COVID-19 mengandung mikrocip magnetis. Narasi tersebut tidak benar dan masyarakat diminta tidak terpengaruh.",
+      "via": "fetch",
+      "fetchedAt": "2026-12-03T21:38:57.583Z"
+    },
+    {
+      "id": "ev-1-1",
+      "url": "https://www.kemkes.go.id/id/hoax-vaksin-covid-19-mengandung-mikrocip-magnetis",
+      "title": "HOAX : Vaksin COVID-19 Mengandung Mikrocip Magnetis",
+      "quote": "Ia menjelaskan lubang jarum suntik sangat kecil, tidak ada partikel magnetik yang bisa melewati.",
+      "via": "fetch",
+      "fetchedAt": "2026-12-03T21:38:57.583Z"
+    },
+    {
+      "id": "ev-1-2",
+      "url": "https://www.kemkes.go.id/id/hoax-vaksin-covid-19-mengandung-mikrocip-magnetis",
+      "title": "HOAX : Vaksin COVID-19 Mengandung Mikrocip Magnetis",
+      "quote": "“Vaksin berisi protein, garam, lipid, pelarut, dan tidak mengandung logam. Jadi perlu dijelaskan bahwa berita itu hoax,” katanya.",
+      "via": "fetch",
+      "fetchedAt": "2026-12-03T21:38:57.583Z"
+    },
+    {
+      "id": "ev-2",
+      "url": "https://www.komdigi.go.id/berita/pengumuman/detail/disinformasi-vaksin-covid-19-memiliki-chip-yang-dapat-melacak-keberadaan-orang-yang-telah-disuntikan-vaksin",
+      "title": "DISINFORMASI] Vaksin Covid-19 memiliki Chip yang dapat Melacak Keberadaan Orang yang Telah Disuntikan Vaksin",
+      "quote": "Covid-19 mengandung chip atau komponen yang mampu mendeteksi keberadaan orang setelah disuntikkan adalah berita bohong alias Hoaks.",
+      "via": "snippet",
+      "fetchedAt": "2026-12-03T21:38:57.583Z"
+    },
+    {
+      "id": "ev-3",
+      "url": "https://www.komdigi.go.id/berita/pengumuman/detail/vaksin-covid-19-punya-chip-untuk-lacak-orang-itu-disinformasi",
+      "title": "Vaksin Covid-19 Punya Chip untuk Lacak Orang? Itu Disinformasi!",
+      "quote": "Covid-19 mengandung chip atau komponen yang mampu mendeteksi keberadaan orang setelah disuntikkan adalah berita bohong alias Hoaks.",
+      "via": "snippet",
+      "fetchedAt": "2026-12-03T21:38:57.583Z"
+    },
+    {
+      "id": "ev-4-5",
+      "url": "https://staging.sukoharjokab.go.id/klinik-hoaks/hoax-vaksin-covid-19-mengandung-chip-microelectronic-1",
+      "title": "Hoax: Vaksin COVID-19 Mengandung Chip Microelectronic - Klinik Hoaks PPID Kabupaten Sukoharjo",
+      "quote": "Beredar pesan berantai di WhatsApp yang menyebut vaksin COVID-19 mengandung chip mikro untuk memantau pergerakan warga.",
+      "via": "fetch",
+      "fetchedAt": "2026-12-03T21:38:57.583Z"
+    },
+    {
+      "id": "ev-4-6",
+      "url": "https://staging.sukoharjokab.go.id/klinik-hoaks/hoax-vaksin-covid-19-mengandung-chip-microelectronic-1",
+      "title": "Hoax: Vaksin COVID-19 Mengandung Chip Microelectronic - Klinik Hoaks PPID Kabupaten Sukoharjo",
+      "quote": "Klaim tersebut tidak benar. Berdasarkan penjelasan BPOM dan Kementerian Kesehatan RI, kandungan vaksin COVID-19 yang beredar di Indonesia telah melewati uji klinis ketat dan tidak mengandung chip apapun.",
+      "via": "fetch",
+      "fetchedAt": "2026-12-03T21:38:57.583Z"
+    },
+    {
+      "id": "ev-5",
+      "url": "https://tempo.co/cekfakta/keliru-konten-tentang-pemasangan-microchip-melalui-vaksinasi-di-indonesia-348450",
+      "title": "Keliru, Konten tentang Pemasangan Microchip Melalui Vaksinasi di Indonesia",
+      "quote": "akan digunakan oleh pemerintah atau elit global seperti Bill Gates untuk melacak warga. Kepala Lembaga Biologi Molekuler Eijkman saat itu, Amin Soebandrio, mengatakan bahwa vaksin COVID-19 yang",
+      "via": "snippet",
+      "fetchedAt": "2026-12-03T21:38:57.583Z"
+    }
+  ],
+  "skeptic": {
+    "lane": "cohere",
+    "challenges": [
+      {
+        "point": "Klaim bahwa vaksin COVID-19 mengandung microchip untuk melacak manusia adalah hoaks atau disinformasi.",
+        "severity": "tinggi"
+      }
+    ],
+    "alternativeExplanations": [
+      "Vaksin COVID-19 tidak mengandung microchip untuk melacak manusia.",
+      "Klaim tersebut tidak benar dan telah dibantah oleh BPOM dan Kementerian Kesehatan RI."
+    ],
+    "missingEvidence": [
+      "Tidak ada bukti yang menunjukkan bahwa vaksin COVID-19 mengandung microchip untuk melacak manusia."
+    ]
+  },
+  "verdict": {
+    "verdict": "SALAH",
+    "confidence": 0.98,
+    "reasoning": "All provided evidence consistently identifies the claim that COVID-19 vaccines contain microchips to track humans as a hoax or disinformation. The Indonesian Ministry of Health (Kemkes) explicitly labels it a hoax, explains that vaccine ingredients are proteins, salts, lipids, and solvents with no metals, and notes that the needle bore is too small for magnetic particles. Komdigi and the Sukoharjo government's hoax clinic also classify the claim as false, citing BPOM and Ministry of Health explanations that the vaccines contain no chips. Tempo's fact-check similarly reports the microchip-tracking narrative as incorrect. No evidence supports the claim, and the Skeptic's challenges align with the evidence.",
+    "claims": [
+      {
+        "text": "The claim that COVID-19 vaccines contain microchips to track humans is a hoax/disinformation.",
+        "verdict": "BENAR",
+        "evidenceIds": [
+          "ev-1-0",
+          "ev-2",
+          "ev-3",
+          "ev-4-6",
+          "ev-5"
+        ]
+      },
+      {
+        "text": "COVID-19 vaccines do not contain microchips to track humans.",
+        "verdict": "BENAR",
+        "evidenceIds": [
+          "ev-1-0",
+          "ev-1-1",
+          "ev-1-2",
+          "ev-2",
+          "ev-3",
+          "ev-4-6"
+        ]
+      },
+      {
+        "text": "The claim has been refuted by BPOM and the Indonesian Ministry of Health.",
+        "verdict": "BENAR",
+        "evidenceIds": [
+          "ev-1-0",
+          "ev-1-2",
+          "ev-4-6"
+        ]
+      },
+      {
+        "text": "There is no evidence showing that COVID-19 vaccines contain microchips for tracking humans.",
+        "verdict": "BENAR",
+        "evidenceIds": [
+          "ev-1-0",
+          "ev-1-1",
+          "ev-1-2",
+          "ev-2",
+          "ev-3",
+          "ev-4-6",
+          "ev-5"
+        ]
+      }
+    ],
+    "droppedClaims": [],
+    "lane": "tokenlab",
+    "retried": false
+  }
+}

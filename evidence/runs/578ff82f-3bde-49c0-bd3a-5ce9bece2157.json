@@ -1,0 +1,254 @@
+{
+  "id": "578ff82f-3bde-49c0-bd3a-5ce9bece2157",
+  "claim": "Foto buaya berenang di dekat toko kelontong saat banjir adalah asli",
+  "lang": "id",
+  "createdAt": "2026-12-03T21:46:26.890Z",
+  "status": "done",
+  "steps": [
+    {
+      "agent": "retriever",
+      "status": "done",
+      "startedAt": "2026-12-03T21:46:26.914Z",
+      "endedAt": "2026-12-03T21:46:33.156Z",
+      "ms": 6243,
+      "summary": "10 sumber dari 3 query (Foto buaya berenang di dekat toko kelontong saat banjir adalah asli | cek fakta Foto buaya berenang di dekat toko kelontong saat banjir adalah asli | hoaks Foto buaya berenang di dekat toko kelontong saat banjir adalah asli)"
+    },
+    {
+      "agent": "extractor",
+      "status": "done",
+      "startedAt": "2026-12-03T21:46:33.162Z",
+      "endedAt": "2026-12-03T21:46:46.669Z",
+      "ms": 13507,
+      "summary": "8 bukti (2 fetch OK, 2 diblokir, 4 fallback snippet; lane tokenlab)"
+    },
+    {
+      "agent": "skeptic",
+      "status": "done",
+      "startedAt": "2026-12-03T21:46:46.686Z",
+      "endedAt": "2026-12-03T21:46:52.012Z",
+      "ms": 5326,
+      "summary": "5 serangan, 3 penjelasan alternatif (lane upstage)"
+    },
+    {
+      "agent": "judge",
+      "status": "done",
+      "startedAt": "2026-12-03T21:46:52.018Z",
+      "endedAt": "2026-12-03T21:47:07.613Z",
+      "ms": 15595,
+      "summary": "Verdict: SALAH (keyakinan 95%, 4 klaim berbukti, 3 dibuang; lane tokenlab)"
+    }
+  ],
+  "searchResults": [
+    {
+      "title": "HOAKS] Foto Buaya Berenang di Dekat Toko Kelontong Saat Banjir",
+      "url": "https://www.kompas.com/cekfakta/read/2026/12/02/100100382/-hoaks-foto-buaya-berenang-di-dekat-toko-kelontong-saat-banjir",
+      "snippet": "Konten yang diklaim sebagai buaya berenang dekat toko kelontong adalah hoaks dan hasil rekayasa artificial intelligence (AI). Cek faktanya.",
+      "siteName": "www.kompas.com",
+      "date": "2 days ago"
+    },
+    {
+      "title": "Konten yang diklaim sebagai buaya berenang dekat toko kelontong adalah hoaks dan hasil rekayasa artificial intelligence (AI). Cek faktanya.",
+      "url": "https://www.facebook.com/KOMPAScom/posts/konten-yang-diklaim-sebagai-buaya-berenang-dekat-toko-kelontong-adalah-hoaks-dan/1767436872079086/",
+      "snippet": "[HOAKS] Foto Buaya Berenang di Dekat Toko Kelontong Saat Banjir ... Banyak yang belum bisa membedakan antara foto/video asli dengan hasil AI.",
+      "siteName": "www.facebook.com"
+    },
+    {
+      "title": "HOAKS] Foto Buaya Berenang di Dekat Toko Kelontong Saat Banjir",
+      "url": "https://www.kompas.com/cekfakta/image/2026/12/02/100100382/-hoaks-foto-buaya-berenang-di-dekat-toko-kelontong-saat-banjir",
+      "snippet": "Kompas.com - Berita Indonesia dan Dunia Terkini Hari Ini, Kabar Harian Terbaru Terpercaya Terlengkap Seputar Politik, Ekonomi, Travel, ...",
+      "siteName": "www.kompas.com",
+      "date": "2 days ago"
+    },
+    {
+      "title": "Seekor buaya berenang di air keruh dengan puing-puing",
+      "url": "https://unsplash.com/id/foto/seekor-buaya-berenang-di-air-keruh-dengan-puing-puing-FgfbuV4NPJY",
+      "snippet": "Seekor buaya berenang di air keruh dengan puing-puing. Unduh foto HD gratis binatang, Satwa liar, ungu, dan Berenang ini oleh Danny Greenberg ...",
+      "siteName": "unsplash.com",
+      "date": "Apr 5, 2026"
+    },
+    {
+      "title": "Di media sosial beredar video manipulasi yang menampilkan seekor hiu berenang di ...",
+      "url": "https://www.instagram.com/p/DRwMYYQkyvb/",
+      "snippet": "",
+      "siteName": "www.instagram.com"
+    },
+    {
+      "title": "Gambar Buaya Berenang Dari Dekat Pictures, Stok Foto, dan Background",
+      "url": "https://id.pngtree.com/free-backgrounds-photos/buaya-berenang-dari-dekat-pictures",
+      "snippet": "Tingkatkan desain Anda dengan koleksi gambar HD Buaya Berenang Dari Dekat Pictures dan stok foto kami. Download Gratis! Penggunaan komersial!",
+      "siteName": "id.pngtree.com"
+    },
+    {
+      "title": "Beredar Foto Buaya Masuk Pemukiman saat Banjir, Disdamkartan Tegaskan Hoax!",
+      "url": "https://radarbontang.com/beredar-foto-buaya-masuk-pemukiman-saat-banjir-disdamkartan-tegaskan-hoax/",
+      "snippet": "Beredar Foto Buaya Masuk Pemukiman saat Banjir, Disdamkartan Tegaskan Hoax! Foto hoax buaya yang masuk pemukiman warga. (ist). BONTANG – Setelah ...",
+      "siteName": "radarbontang.com",
+      "date": "Nov 5, 2024"
+    },
+    {
+      "title": "KLARIFIKASI] Video Buaya Lepas Saat Banjir Bali adalah Konten Lama",
+      "url": "https://www.youtube.com/watch?v=u9R3S9dtZDk",
+      "snippet": "Di media sosial beredar sebuah video yang menunjukkan seekor buaya lepas ke permukiman di Bali. Disebutkan, peristiwa dalam video terjadi ...",
+      "siteName": "www.youtube.com"
+    },
+    {
+      "title": "Manipulated crocodile photo not from home flooded during Hurricane Ian",
+      "url": "https://factcheck.afp.com/doc.afp.com.32KT6D7",
+      "snippet": "This is false; the image was manipulated using a years-old photo of a massive saltwater crocodile from Australia.",
+      "siteName": "factcheck.afp.com",
+      "date": "Oct 6, 2022"
+    },
+    {
+      "title": "Di media sosial beredar video seorang pria mencuci piring saat kebanjiran. Tampak dua ...",
+      "url": "https://www.instagram.com/p/DRvwkpAkwic/",
+      "snippet": "",
+      "siteName": "www.instagram.com"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "ev-1-0",
+      "url": "https://www.kompas.com/cekfakta/read/2026/12/02/100100382/-hoaks-foto-buaya-berenang-di-dekat-toko-kelontong-saat-banjir",
+      "title": "[HOAKS] Foto Buaya Berenang di Dekat Toko Kelontong Saat Banjir",
+      "quote": "Berdasarkan penelusuran Tim Cek Fakta Kompas.com, konten tersebut hoaks dan merupakan hasil rekayasa artificial intelligence (AI).",
+      "via": "fetch",
+      "fetchedAt": "2026-12-03T21:46:46.669Z"
+    },
+    {
+      "id": "ev-1-1",
+      "url": "https://www.kompas.com/cekfakta/read/2026/12/02/100100382/-hoaks-foto-buaya-berenang-di-dekat-toko-kelontong-saat-banjir",
+      "title": "[HOAKS] Foto Buaya Berenang di Dekat Toko Kelontong Saat Banjir",
+      "quote": "Penanda SynthID ditemukan pada gambar tersebut. Konten itu terdeteksi dihasilkan menggunakan model AI generatif dari OpenAI (ChatGPT).",
+      "via": "fetch",
+      "fetchedAt": "2026-12-03T21:46:46.669Z"
+    },
+    {
+      "id": "ev-1-2",
+      "url": "https://www.kompas.com/cekfakta/read/2026/12/02/100100382/-hoaks-foto-buaya-berenang-di-dekat-toko-kelontong-saat-banjir",
+      "title": "[HOAKS] Foto Buaya Berenang di Dekat Toko Kelontong Saat Banjir",
+      "quote": "Sementara itu, Hive Moderation mendeteksi bahwa probabilitas foto tersebut dihasilkan menggunakan AI generatif mencapai 98,9 persen.",
+      "via": "fetch",
+      "fetchedAt": "2026-12-03T21:46:46.669Z"
+    },
+    {
+      "id": "ev-2",
+      "url": "https://www.facebook.com/KOMPAScom/posts/konten-yang-diklaim-sebagai-buaya-berenang-dekat-toko-kelontong-adalah-hoaks-dan/1767436872079086/",
+      "title": "Kompas.com",
+      "quote": "Pengalaman menghadapi banjir membuat Setia Nuraini Lilianti, warga Perumahan Pondok Gede Permai (PGP), Kelurahan Jatirasa, Kecamatan Jatiasih, Kota Bekasi, kerap diliputi kecemasan setiap kali air mulai menggenangi rumahnya.\n\nBukan hanya khawatir barang-barang terendam, Setia juga takut tertimpa bangunan rumahnya yang sudah rapuh.\n\nKekhawatiran itu semakin besar ketika banjir melanda kawasan terse",
+      "via": "fetch",
+      "fetchedAt": "2026-12-03T21:46:46.669Z"
+    },
+    {
+      "id": "ev-3",
+      "url": "https://www.kompas.com/cekfakta/image/2026/12/02/100100382/-hoaks-foto-buaya-berenang-di-dekat-toko-kelontong-saat-banjir",
+      "title": "HOAKS] Foto Buaya Berenang di Dekat Toko Kelontong Saat Banjir",
+      "quote": "Kompas.com - Berita Indonesia dan Dunia Terkini Hari Ini, Kabar Harian Terbaru Terpercaya Terlengkap Seputar Politik, Ekonomi, Travel, ...",
+      "via": "snippet",
+      "fetchedAt": "2026-12-03T21:46:46.669Z"
+    },
+    {
+      "id": "ev-4",
+      "url": "https://unsplash.com/id/foto/seekor-buaya-berenang-di-air-keruh-dengan-puing-puing-FgfbuV4NPJY",
+      "title": "Seekor buaya berenang di air keruh dengan puing-puing",
+      "quote": "Seekor buaya berenang di air keruh dengan puing-puing. Unduh foto HD gratis binatang, Satwa liar, ungu, dan Berenang ini oleh Danny Greenberg ...",
+      "via": "snippet",
+      "fetchedAt": "2026-12-03T21:46:46.669Z"
+    },
+    {
+      "id": "ev-5",
+      "url": "https://id.pngtree.com/free-backgrounds-photos/buaya-berenang-dari-dekat-pictures",
+      "title": "Gambar Buaya Berenang Dari Dekat Pictures, Stok Foto, dan Background",
+      "quote": "Tingkatkan desain Anda dengan koleksi gambar HD Buaya Berenang Dari Dekat Pictures dan stok foto kami. Download Gratis! Penggunaan komersial!",
+      "via": "snippet",
+      "fetchedAt": "2026-12-03T21:46:46.669Z"
+    },
+    {
+      "id": "ev-6",
+      "url": "https://radarbontang.com/beredar-foto-buaya-masuk-pemukiman-saat-banjir-disdamkartan-tegaskan-hoax/",
+      "title": "Beredar Foto Buaya Masuk Pemukiman saat Banjir, Disdamkartan Tegaskan Hoax!",
+      "quote": "Beredar Foto Buaya Masuk Pemukiman saat Banjir, Disdamkartan Tegaskan Hoax! Foto hoax buaya yang masuk pemukiman warga. (ist). BONTANG – Setelah ...",
+      "via": "snippet",
+      "fetchedAt": "2026-12-03T21:46:46.669Z"
+    }
+  ],
+  "skeptic": {
+    "lane": "upstage",
+    "challenges": [
+      {
+        "point": "Klaim bahwa foto tersebut asli bertentangan langsung dengan temuan Cek Fakta Kompas.com yang menyatakan gambar merupakan hasil rekayasa AI generatif, sehingga bukti yang ada justru menegaskan klaim asli tidak dapat dipertanggungjawabkan.",
+        "severity": "tinggi"
+      },
+      {
+        "point": "Penanda SynthID dan deteksi probabilitas AI 98,9 persen dari Hive Moderation merupakan bukti teknis yang kuat, tetapi masih perlu diperiksa apakah penanda tersebut dapat diakses atau diverifikasi ulang secara independen karena klaim ini bergantung pada hasil analisis pihak ketiga.",
+        "severity": "sedang"
+      },
+      {
+        "point": "Kutipan dari unggahan Facebook Kompas.com hanya menampilkan bagian awal tentang pengalaman warga banjir dan tidak memuat kesimpulan bahwa foto tersebut hoaks, sehingga bukti itu tidak sekuat yang disimpulkan jika digunakan untuk mendukung klaim asli.",
+        "severity": "sedang"
+      },
+      {
+        "point": "Ketersediaan foto stok dan gambar buaya berenang di air keruh dengan puing-puing menunjukkan bahwa latar visual seperti itu mudah diperoleh, sehingga keberadaan gambar serupa tidak membuktikan foto yang beredar adalah dokumentasi peristiwa nyata.",
+        "severity": "sedang"
+      },
+      {
+        "point": "Ada kemungkinan klaim ini kedaluwarsa atau berubah jika muncul penyelidikan lanjutan, koreksi, atau peraturan baru tentang pelabelan konten AI, sehingga kesimpulan hoaks perlu dicek pada perkembangan terbaru setelah Desember 2026.",
+        "severity": "rendah"
+      }
+    ],
+    "alternativeExplanations": [
+      "Foto tersebut bisa saja hasil edit atau manipulasi yang bukan semata-mata generasi AI penuh, misalnya komposisi ulang atau pengeditan gambar nyata.",
+      "Hasil deteksi AI berupa probabilitas tinggi tidak selalu absolut dan dapat meleset pada gambar kompleks atau terdistorsi.",
+      "Foto asli dari peristiwa banjir lain yang tidak berkaitan dengan toko kelontong bisa tertukar atau dipakai ulang dengan konteks yang berbeda."
+    ],
+    "missingEvidence": [
+      "Ungkapan atau metadata asli dari unggahan awal sebelum gambar diedit atau didistribusikan ulang.",
+      "Laporan verifikasi teknis yang dapat dipertanggungjawabkan, termasuk rincian cara SynthID dan Hive Moderation digunakan.",
+      "Pernyataan resmi dari pihak yang mewujudkan atau mengunggah foto tersebut, serta lokasi dan waktu peristiwa yang diklaim.",
+      "Pembandingan visual dan geolokasi dengan lokasi banjir yang diklaim untuk menilai kesesuaian latar, bangunan, dan kondisi air."
+    ]
+  },
+  "verdict": {
+    "verdict": "SALAH",
+    "confidence": 0.95,
+    "reasoning": "Klaim menyatakan foto buaya berenang di dekat toko kelontong saat banjir adalah asli. Namun bukti utama dari Cek Fakta Kompas.com secara eksplisit menyatakan konten tersebut hoaks dan merupakan hasil rekayasa AI. Bukti teknis tambahan (penanda SynthID dan deteksi Hive Moderation 98,9%) memperkuat bahwa gambar dihasilkan AI generatif. Bukti lain (foto stok, unggahan Facebook, artikel hoaks lain) tidak mendukung keaslian foto. Serangan Skeptic tidak memberikan bukti tandingan yang cukup untuk membantah temuan hoaks; keraguan yang diajukan bersifat spekulatif dan tidak mengubah kesimpulan berdasarkan bukti yang ada.",
+    "claims": [
+      {
+        "text": "Foto buaya berenang di dekat toko kelontong saat banjir adalah hasil rekayasa AI dan merupakan hoaks.",
+        "verdict": "BENAR",
+        "evidenceIds": [
+          "ev-1-0",
+          "ev-1-1",
+          "ev-1-2"
+        ]
+      },
+      {
+        "text": "Gambar tersebut terdeteksi dihasilkan menggunakan model AI generatif OpenAI (ChatGPT) berdasarkan penanda SynthID.",
+        "verdict": "BENAR",
+        "evidenceIds": [
+          "ev-1-1"
+        ]
+      },
+      {
+        "text": "Hive Moderation mendeteksi probabilitas foto dihasilkan AI generatif mencapai 98,9 persen.",
+        "verdict": "BENAR",
+        "evidenceIds": [
+          "ev-1-2"
+        ]
+      },
+      {
+        "text": "Klaim bahwa foto tersebut asli bertentangan dengan temuan Cek Fakta Kompas.com.",
+        "verdict": "BENAR",
+        "evidenceIds": [
+          "ev-1-0"
+        ]
+      }
+    ],
+    "droppedClaims": [
+      "Unggahan Facebook Kompas.com memuat kesimpulan bahwa foto tersebut hoaks.",
+      "Foto stok buaya berenang di air keruh dengan puing-puing membuktikan foto yang beredar adalah dokumentasi peristiwa nyata.",
+      "Artikel Radar Bontang tentang foto buaya masuk pemukiman saat banjir secara langsung membuktikan foto toko kelontong ini hoaks."
+    ],
+    "lane": "tokenlab",
+    "retried": false
+  }
+}

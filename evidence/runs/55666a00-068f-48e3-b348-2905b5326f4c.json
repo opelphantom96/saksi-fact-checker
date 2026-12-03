@@ -1,0 +1,210 @@
+{
+  "id": "55666a00-068f-48e3-b348-2905b5326f4c",
+  "claim": "The Eiffel Tower is in Paris",
+  "lang": "en",
+  "createdAt": "2026-12-03T21:37:44.839Z",
+  "status": "done",
+  "steps": [
+    {
+      "agent": "retriever",
+      "status": "done",
+      "startedAt": "2026-12-03T21:37:44.843Z",
+      "endedAt": "2026-12-03T21:37:52.570Z",
+      "ms": 7727,
+      "summary": "10 sumber dari 3 query (The Eiffel Tower is in Paris | fact check The Eiffel Tower is in Paris | is it true that The Eiffel Tower is in Paris)"
+    },
+    {
+      "agent": "extractor",
+      "status": "done",
+      "startedAt": "2026-12-03T21:37:52.575Z",
+      "endedAt": "2026-12-03T21:38:16.387Z",
+      "ms": 23813,
+      "summary": "8 bukti (3 fetch OK, 1 diblokir, 1 fallback snippet; lane tokenlab)"
+    },
+    {
+      "agent": "skeptic",
+      "status": "done",
+      "startedAt": "2026-12-03T21:38:16.392Z",
+      "endedAt": "2026-12-03T21:38:18.963Z",
+      "ms": 2571,
+      "summary": "1 serangan, 2 penjelasan alternatif (lane cohere)"
+    },
+    {
+      "agent": "judge",
+      "status": "done",
+      "startedAt": "2026-12-03T21:38:18.981Z",
+      "endedAt": "2026-12-03T21:38:29.020Z",
+      "ms": 10039,
+      "summary": "Verdict: BENAR (keyakinan 99%, 1 klaim berbukti, 0 dibuang; lane tokenlab)"
+    }
+  ],
+  "searchResults": [
+    {
+      "title": "Visit the Eiffel Tower: Info, Tickets & Insider Tips - 2026",
+      "url": "https://paristouristinformation.fr/things-to-do/eiffel-tower",
+      "snippet": "The Eiffel Tower is located in the 7th arrondissement of Paris, on the northwestern edge of the Park Champs de Mars near the Seine. The address is: Champ de Mars, 5 Avenue Anatole France, 75007 Paris,",
+      "siteName": "paristouristinformation.fr",
+      "date": "2020-12-08T07:08:03Z"
+    },
+    {
+      "title": "Eiffel Tower in PARIS : A Tour of the Iconic EIFFEL TOWER in 4K",
+      "url": "https://www.youtube.com/watch?v=fn8VfNZk_H8&vl=en",
+      "snippet": "Located in the heart of Paris, France, the Eiffel Tower stands at an impressive 324 meters tall, making it the tallest building in the city.",
+      "siteName": "www.youtube.com"
+    },
+    {
+      "title": "The OFFICIAL Eiffel Tower website: tickets, news, info...",
+      "url": "https://www.toureiffel.paris/en",
+      "snippet": "Discover or visit the tower: buy a ticket (14.80 to 36.70 € maximum for adults and 3.80 to 18.40 € for children and young people), news and practical ...",
+      "siteName": "www.toureiffel.paris"
+    },
+    {
+      "title": "Eiffel Tower",
+      "url": "https://en.wikipedia.org/wiki/Eiffel_Tower",
+      "snippet": "The tower is 330 metres (1,083 ft) tall, about the same height as an 81-storey building, and the tallest structure in Paris. Its base is square, measuring 125 ...",
+      "siteName": "en.wikipedia.org"
+    },
+    {
+      "title": "Eiffel Tower",
+      "url": "https://en.wikipedia.com/wiki/Eiffel%20Tower",
+      "snippet": "The Eiffel Tower ( / ˈ aɪ f əl / ⓘ EYE -fəl; French: Tour Eiffel [ tuʁ ɛfɛl] ⓘ) is a lattice tower on the Champ de Mars in Paris, France. It is named after the engineer Gustave Eiffel, whose company",
+      "siteName": "en.wikipedia.com",
+      "date": "2026-11-26T01:29:49Z"
+    },
+    {
+      "title": "Eiffel Tower",
+      "url": "https://wikipedia.org/wiki/Eiffel%20Tower",
+      "snippet": "Tower ( / ˈ aɪ f əl / ⓘ EYE -fəl; French: Tour Eiffel [ tuʁ ɛfɛl] ⓘ) is a lattice tower on the Champ de Mars in Paris, France. It is named after the engineer Gustave Eiffel, whose company",
+      "siteName": "wikipedia.org",
+      "date": "2026-11-27T18:53:37Z"
+    },
+    {
+      "title": "Torre Eiffel",
+      "url": "https://paris.travel/eiffel-tower",
+      "snippet": "The **Torre Eiffel** is Paris's most famous monument and the symbol of the French capital.\nBuilt for the 1889 World's Fair, it stands 300 meters tall and weighs 10,000 tonnes, offering one of the",
+      "siteName": "paris.travel",
+      "date": "2012-11-10T21:04:25Z"
+    },
+    {
+      "title": "Explore the Eiffel Tower!",
+      "url": "https://en.parisinfo.com/what-to-do-in-paris/info/guides/explore-the-eiffel-tower",
+      "snippet": "of 1889, the Eiffel Tower is undoubtedly **‘the’ symbol of Paris**. At 330 metres high, it towers over the city from the[",
+      "siteName": "en.parisinfo.com"
+    },
+    {
+      "title": "Discover the Eiffel Tower, the greatest symbol of Paris!",
+      "url": "https://parisjetaime.com/eng/article/explore-the-eiffel-tower-a1068",
+      "snippet": "Built for the Universal Exhibition of 1889, the Eiffel Tower is undoubtedly 'the' symbol of Paris. At 330 metres high, it towers over the city from the Champ-de ...",
+      "siteName": "parisjetaime.com"
+    },
+    {
+      "title": "Eiffel Tower | History, Height, & Facts",
+      "url": "https://britannica.com/topic/Eiffel-Tower-Paris-France",
+      "snippet": "### Where is the Eiffel Tower located in Paris?\nThe Eiffel Tower can be found on the Champs de Mars at 5 Avenue Anatole France within the 7th arrondissement of Paris. Situated on the “Left Bank,”",
+      "siteName": "britannica.com",
+      "date": "1998-07-20T00:00:00Z"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "ev-1-0",
+      "url": "https://paristouristinformation.fr/things-to-do/eiffel-tower/",
+      "title": "Visit the Eiffel Tower: Info, Tickets & Insider Tips - 2026",
+      "quote": "The 324-meter-high Eiffel Tower by Gustave Eiffel is not only the most famous sight in Paris, but also the national symbol of France.",
+      "via": "fetch",
+      "fetchedAt": "2026-12-03T21:38:16.387Z"
+    },
+    {
+      "id": "ev-1-1",
+      "url": "https://paristouristinformation.fr/things-to-do/eiffel-tower/",
+      "title": "Visit the Eiffel Tower: Info, Tickets & Insider Tips - 2026",
+      "quote": "The Eiffel Tower is situated in the 7th arrondissement of Paris, on the north-western edge of Champs de Mars.",
+      "via": "fetch",
+      "fetchedAt": "2026-12-03T21:38:16.387Z"
+    },
+    {
+      "id": "ev-1-2",
+      "url": "https://paristouristinformation.fr/things-to-do/eiffel-tower/",
+      "title": "Visit the Eiffel Tower: Info, Tickets & Insider Tips - 2026",
+      "quote": "In addition to the spektacular view of Paris, visitors can enjoy gastronomic offers, visit souvenir shops and see exhibitions such as Gustave Eiffel’s office.",
+      "via": "fetch",
+      "fetchedAt": "2026-12-03T21:38:16.387Z"
+    },
+    {
+      "id": "ev-2",
+      "url": "https://www.youtube.com/watch?v=fn8VfNZk_H8&vl=en",
+      "title": "Eiffel Tower in PARIS : A Tour of the Iconic EIFFEL TOWER in 4K",
+      "quote": "Located in the heart of Paris, France, the Eiffel Tower stands at an impressive 324 meters tall, making it the tallest building in the city.",
+      "via": "snippet",
+      "fetchedAt": "2026-12-03T21:38:16.387Z"
+    },
+    {
+      "id": "ev-3-4",
+      "url": "https://www.toureiffel.paris/en",
+      "title": "The OFFICIAL Eiffel Tower website: tickets, news, info...",
+      "quote": "Looking for unique gift ideas and iconic souvenirs of Paris?",
+      "via": "fetch",
+      "fetchedAt": "2026-12-03T21:38:16.387Z"
+    },
+    {
+      "id": "ev-3-5",
+      "url": "https://www.toureiffel.paris/en",
+      "title": "The OFFICIAL Eiffel Tower website: tickets, news, info...",
+      "quote": "In the heart of the Parisian winter, the Eiffel Tower offers a unique experience in December to celebrate the end of the year.",
+      "via": "fetch",
+      "fetchedAt": "2026-12-03T21:38:16.387Z"
+    },
+    {
+      "id": "ev-3-6",
+      "url": "https://www.toureiffel.paris/en",
+      "title": "The OFFICIAL Eiffel Tower website: tickets, news, info...",
+      "quote": "This is required in order to maintain this symbolic monument of Paris!",
+      "via": "fetch",
+      "fetchedAt": "2026-12-03T21:38:16.387Z"
+    },
+    {
+      "id": "ev-4-7",
+      "url": "https://en.wikipedia.org/wiki/Eiffel_Tower",
+      "title": "Eiffel Tower - Wikipedia",
+      "quote": "The **Eiffel Tower** (/ˈaɪfəl/ ⓘ *EYE-fəl*; French: *Tour Eiffel* [tuʁ ɛfɛl] ⓘ) is a lattice tower on the Champ de Mars in Paris, France.",
+      "via": "fetch",
+      "fetchedAt": "2026-12-03T21:38:16.387Z"
+    }
+  ],
+  "skeptic": {
+    "lane": "cohere",
+    "challenges": [
+      {
+        "point": "Klaim bahwa Menara Eiffel berada di Paris sudah jelas dan didukung oleh beberapa bukti.",
+        "severity": "tinggi"
+      }
+    ],
+    "alternativeExplanations": [
+      "Menara Eiffel tidak hanya berada di Paris, tetapi juga menjadi simbol nasional Prancis, seperti yang disebutkan dalam bukti [ev-1-0].",
+      "Menara Eiffel berlokasi di Champ de Mars, Paris, seperti yang disebutkan dalam bukti [ev-4-7]."
+    ],
+    "missingEvidence": [
+      "Tidak ada bukti yang menunjukkan Menara Eiffel tidak berada di Paris."
+    ]
+  },
+  "verdict": {
+    "verdict": "BENAR",
+    "confidence": 0.99,
+    "reasoning": "Multiple independent evidence sources explicitly state that the Eiffel Tower is located in Paris. Evidence ev-1-1 places it in the 7th arrondissement of Paris, ev-2 says it is located in the heart of Paris, France, and ev-4-7 describes it as a lattice tower on the Champ de Mars in Paris, France. The Skeptic's challenges do not contradict the claim; they only add supporting details and note the absence of counter-evidence.",
+    "claims": [
+      {
+        "text": "The Eiffel Tower is in Paris.",
+        "verdict": "BENAR",
+        "evidenceIds": [
+          "ev-1-0",
+          "ev-1-1",
+          "ev-2",
+          "ev-4-7"
+        ]
+      }
+    ],
+    "droppedClaims": [],
+    "lane": "tokenlab",
+    "retried": false
+  }
+}
