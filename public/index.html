@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SAKSI — Pemeriksa Fakta Multi-Agent</title>
+<style>
+  :root { color-scheme: light dark; }
+  body { font-family: system-ui, -apple-system, sans-serif; max-width: 760px; margin: 2rem auto; padding: 0 1rem; line-height: 1.5; }
+  h1 { font-size: 1.6rem; margin-bottom: 0; }
+  .sub { color: #666; margin-top: .2rem; }
+  textarea { width: 100%; min-height: 4.5rem; font: inherit; padding: .6rem; box-sizing: border-box; }
+  button { font: inherit; padding: .6rem 1.2rem; cursor: pointer; margin-top: .5rem; }
+  .examples { font-size: .9rem; color: #666; margin-top: .5rem; }
+  .examples a { cursor: pointer; text-decoration: underline; }
+  .step { border: 1px solid #ccc; border-radius: 8px; padding: .7rem .9rem; margin: .6rem 0; }
+  .step .name { font-weight: 700; }
+  .step .status { float: right; font-size: .85rem; }
+  .step.running { border-color: #d97706; }
+  .step.done { border-color: #15803d; }
+  .step.failed { border-color: #b91c1c; }
+  .step .summary { font-size: .9rem; color: #555; margin-top: .3rem; }
+  .verdict { border-radius: 8px; padding: 1rem; margin-top: 1rem; font-size: 1.1rem; }
+  .verdict.BENAR { background: #dcfce7; color: #14532d; }
+  .verdict.SALAH { background: #fee2e2; color: #7f1d1d; }
+  .verdict.BELUM { background: #fef3c7; color: #78350f; }
+  .evidence { border-left: 3px solid #888; padding: .4rem .8rem; margin: .6rem 0; font-size: .92rem; }
+  .evidence blockquote { margin: .3rem 0; font-style: italic; }
+  .evidence .via { font-size: .8rem; color: #666; }
+  .dropped { font-size: .9rem; color: #666; }
+  .muted { color: #666; font-size: .9rem; }
+  pre { white-space: pre-wrap; word-break: break-word; background: #f4f4f4; padding: .8rem; border-radius: 8px; font-size: .85rem; }
+</style>
+</head>
+<body>
+<h1>SAKSI</h1>
+<p class="sub">Pemeriksa fakta multi-agent — Retriever → Extractor → Skeptic → Judge. Setiap klaim dalam verdict wajib punya sumber; klaim tanpa sumber dibuang otomatis.</p>
+
+<form id="form">
+  <label for="claim"><strong>Klaim untuk diperiksa</strong></label><br>
+  <textarea id="claim" placeholder="Contoh: Foto buaya berenang di dekat toko kelontong saat banjir adalah asli"></textarea><br>
+  <button type="submit" id="submitBtn">Periksa klaim</button>
+</form>
+<p class="examples">Contoh:
+  <a data-claim="Foto buaya berenang di dekat toko kelontong saat banjir adalah asli">hoaks buaya banjir</a> ·
+  <a data-claim="Jakarta adalah ibu kota Indonesia">Jakarta ibu kota Indonesia</a> ·
+  <a data-claim="Bumi itu datar">Bumi datar</a>
+</p>
+
+<div id="steps"></div>
+<div id="result"></div>
+
+<script>
+const form = document.getElementById('form');
+const claimEl = document.getElementById('claim');
+const stepsEl = document.getElementById('steps');
+const resultEl = document.getElementById('result');
+const submitBtn = document.getElementById('submitBtn');
+
+document.querySelectorAll('.examples a').forEach(a => {
+  a.addEventListener('click', () => { claimEl.value = a.dataset.claim; });
+});
+
+const LABELS = {
+  retriever: '1 · Retriever — mencari sumber',
+  extractor: '2 · Extractor — mengambil bukti',
+  skeptic: '3 · Skeptic — menyerang klaim',
+  judge: '4 · Judge — memberi verdict',
+};
+const STATUS_TEXT = { pending: 'menunggu', running: 'berjalan…', done: 'selesai ✓', failed: 'gagal ✗' };
+
+function render(job) {
+  stepsEl.innerHTML = job.steps.map(s => `
+    <div class="step ${s.status}">
+      <span class="status">${STATUS_TEXT[s.status]}${s.ms ? ` · ${(s.ms/1000).toFixed(1)} dtk` : ''}</span>
+      <span class="name">${LABELS[s.agent]}</span>
+      ${s.summary ? `<div class="summary">${escapeHtml(s.summary)}</div>` : ''}
+      ${s.error ? `<div class="summary" style="color:#b91c1c">${escapeHtml(s.error)}</div>` : ''}
+    </div>`).join('');
+  if (job.status === 'done' && job.verdict) {
+    const v = job.verdict;
+    const cls = v.verdict === 'BENAR' ? 'BENAR' : v.verdict === 'SALAH' ? 'SALAH' : 'BELUM';
+    const evById = Object.fromEntries((job.evidence || []).map(e => [e.id, e]));
+    resultEl.innerHTML = `
+      <div class="verdict ${cls}"><strong>Verdict: ${v.verdict}</strong> — keyakinan ${Math.round(v.confidence*100)}%</div>
+      <p>${escapeHtml(v.reasoning || '')}</p>
+      ${v.claims.map(c => `
+        <div class="evidence"><strong>${escapeHtml(c.text)}</strong> — ${c.verdict}
+          ${c.evidenceIds.map(id => evById[id] ? `
+            <blockquote>“${escapeHtml(evById[id].quote)}”</blockquote>
+            <a href="${escapeHtml(evById[id].url)}" target="_blank" rel="noopener">${escapeHtml(evById[id].title || evById[id].url)}</a>
+            <span class="via">(${evById[id].via === 'fetch' ? 'teks artikel' : 'cuplikan pencarian — fetch diblokir'})</span>` : '').join('')}
+        </div>`).join('')}
+      ${v.droppedClaims && v.droppedClaims.length ? `<p class="dropped">Dibuang otomatis (tanpa bukti): ${v.droppedClaims.map(escapeHtml).join('; ')}</p>` : ''}
+      ${job.skeptic ? `<details><summary>Serangan Skeptic (${job.skeptic.challenges.length})</summary><pre>${escapeHtml(JSON.stringify(job.skeptic, null, 2))}</pre></details>` : ''}
+      <p class="muted">Job ${job.id} · <a href="/api/jobs/${job.id}" target="_blank">lihat JSON mentah</a></p>`;
+  } else if (job.status === 'failed') {
+    resultEl.innerHTML = `<p style="color:#b91c1c">Job gagal: ${escapeHtml(job.error || 'tidak diketahui')}</p>`;
+  } else {
+    resultEl.innerHTML = '';
+  }
+}
+
+function escapeHtml(s) {
+  return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+let es = null;
+form.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const claim = claimEl.value.trim();
+  if (!claim) return;
+  submitBtn.disabled = true;
+  stepsEl.innerHTML = '<p class="muted">Memulai job…</p>';
+  resultEl.innerHTML = '';
+  if (es) es.close();
+  const res = await fetch('/api/jobs', {
+    method: 'POST',
+    headers: { 'content-type': 'application/json' },
+    body: JSON.stringify({ claim }),
+  });
+  const data = await res.json();
+  if (!res.ok) { resultEl.innerHTML = `<p style="color:#b91c1c">${escapeHtml(data.error || 'gagal membuat job')}</p>`; submitBtn.disabled = false; return; }
+  es = new EventSource(`/api/jobs/${data.id}/events`);
+  es.onmessage = (ev) => {
+    const job = JSON.parse(ev.data);
+    render(job);
+    if (job.status === 'done' || job.status === 'failed') { es.close(); submitBtn.disabled = false; }
+  };
+  es.onerror = async () => {
+    // Fallback: poll once if SSE drops.
+    try {
+      const r = await fetch(`/api/jobs/${data.id}`);
+      const job = await r.json();
+      render(job);
+      if (job.status === 'done' || job.status === 'failed') { es.close(); submitBtn.disabled = false; }
+    } catch {}
+  };
+});
+</script>
+</body>
+</html>

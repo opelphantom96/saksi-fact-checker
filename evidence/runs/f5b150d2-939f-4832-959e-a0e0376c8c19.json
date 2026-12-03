@@ -1,0 +1,243 @@
+{
+  "id": "f5b150d2-939f-4832-959e-a0e0376c8c19",
+  "claim": "Jakarta adalah ibu kota Indonesia",
+  "lang": "en",
+  "createdAt": "2026-12-03T09:14:21.585Z",
+  "status": "done",
+  "steps": [
+    {
+      "agent": "retriever",
+      "status": "done",
+      "startedAt": "2026-12-03T09:14:21.586Z",
+      "endedAt": "2026-12-03T09:14:25.227Z",
+      "ms": 3642,
+      "summary": "10 sumber dari 3 query (Jakarta adalah ibu kota Indonesia | fact check Jakarta adalah ibu kota Indonesia | is it true that Jakarta adalah ibu kota Indonesia)"
+    },
+    {
+      "agent": "extractor",
+      "status": "done",
+      "startedAt": "2026-12-03T09:14:25.241Z",
+      "endedAt": "2026-12-03T09:15:01.195Z",
+      "ms": 35954,
+      "summary": "8 bukti (4 fetch OK, 0 diblokir, 0 fallback snippet)"
+    },
+    {
+      "agent": "skeptic",
+      "status": "done",
+      "startedAt": "2026-12-03T09:15:01.196Z",
+      "endedAt": "2026-12-03T09:16:15.454Z",
+      "ms": 74258,
+      "summary": "7 serangan, 3 penjelasan alternatif"
+    },
+    {
+      "agent": "judge",
+      "status": "done",
+      "startedAt": "2026-12-03T09:16:15.456Z",
+      "endedAt": "2026-12-03T09:16:27.358Z",
+      "ms": 11902,
+      "summary": "Verdict: BELUM TERBUKTI (keyakinan 50%, 1 klaim berbukti, 1 dibuang)"
+    }
+  ],
+  "searchResults": [
+    {
+      "title": "Sejarah Jakarta",
+      "url": "https://jakarta.go.id/sejarah-jakarta",
+      "snippet": "dari Daerah Tingkat Satu kembali diubah menjadi Daerah Khusus Ibu Kota (DKI).\n- 31 Agustus 1964, Ibu Kota Jakarta Raya resmi menjadi Ibu Kota Negara Republik Indonesia dengan nama Jakarta.\n- 31",
+      "siteName": "jakarta.go.id"
+    },
+    {
+      "title": "Masih layakkah Jakarta menjadi ibu kota negara?",
+      "url": "https://mataram.antaranews.com/berita/69118/masih-layakkah-jakarta-menjadi-ibu-kota-negara",
+      "snippet": "mulai datang dan menancapkan kukunya di Tanah Air, Kota Jakarta telah populer dan menjadi “pusat” pemerintahan maupun pusat bisnis dari seluruh gugusan pulau-pulau di Nusantara.\nSebagai pusat",
+      "siteName": "mataram.antaranews.com",
+      "date": "2026-09-06T00:00:39Z"
+    },
+    {
+      "title": "Daerah Khusus Ibukota Jakarta - Wikipedia bahasa Indonesia, ensiklopedia bebas",
+      "url": "https://id.wikipedia.org/wiki/Daerah_Khusus_Ibukota_Jakarta",
+      "snippet": "DKI Jakarta, sebelumnya dikenal sebagai Batavia, adalah ibu kota Indonesia dan sekaligus daerah otonom setingkat provinsi.",
+      "siteName": "id.wikipedia.org"
+    },
+    {
+      "title": "Ibu kota Indonesia",
+      "url": "https://id.wikipedia.org/wiki/Ibu_kota_Indonesia",
+      "snippet": "Secara konstitusional, Jakarta ditetapkan sebagai ibu kota Indonesia melalui Undang-Undang Nomor 10 Tahun 1964. Jakarta telah menjadi pusat pemerintahan sejak masih bernama Batavia pada masa Hindia",
+      "siteName": "id.wikipedia.org",
+      "date": "2026-09-17T17:37:06Z"
+    },
+    {
+      "title": "Tentang Jakarta",
+      "url": "https://jakarta.go.id/tentang-jakarta",
+      "snippet": "dengan Peraturan Presiden Nomor 60 Tahun 2020 tentang Rencana Tata Ruang Wilayah Jabodetabekpunjur.\nSelama puluhan tahun sebagai Ibu Kota Negara, Provinsi DKI Jakarta berkontribusi sebesar 17,3%",
+      "siteName": "jakarta.go.id"
+    },
+    {
+      "title": "Apa Ibu Kota Indonesia, Jakarta atau IKN?",
+      "url": "https://ikn.kompas.com/read/2026/01/16/161457287/apa-ibu-kota-indonesia-jakarta-atau-ikn?page=all",
+      "snippet": "Berdasarkan Undang-Undang Nomor 29 Tahun 2007, Jakarta adalah Daerah Khusus Ibu Kota.\nNamun, sejak disahkannya UU Nomor 2 Tahun 2024 tentang Provinsi Daerah Khusus Jakarta (DKJ), Jakarta secara",
+      "siteName": "ikn.kompas.com",
+      "date": "2026-01-16T09:14:57Z"
+    },
+    {
+      "title": "Jakarta ialah ibu kota negara Indonesia sekaligus pusat pemerintahan, ekonomi, politik, dan ...",
+      "url": "https://www.instagram.com/reel/DPG9oYpk8XR/?hl=en",
+      "snippet": "Jakarta ialah ibu kota negara Indonesia sekaligus pusat pemerintahan, ekonomi, politik, dan budaya. Kota ini terletak di pesisir barat laut ...",
+      "siteName": "www.instagram.com"
+    },
+    {
+      "title": "Ibu Kota Indonesia Itu Jakarta atau IKN? Cek Bunyi Undang-undangnya",
+      "url": "https://detik.com/jogja/berita/d-8312390/ibu-kota-indonesia-itu-jakarta-atau-ikn-cek-bunyi-undang-undangnya",
+      "snippet": "pemindahan ibu kota dari Jakarta ke Ibu Kota Nusantara (IKN) tidak akan diteken secara terburu-buru. Terdapat syarat khusus yang harus dipenuhi sebelum beleid tersebut ditandatangani oleh kepala",
+      "siteName": "detik.com",
+      "date": "2026-01-18T03:57:00Z"
+    },
+    {
+      "title": "ibu kota indonesia adalah jakarta, kota yang terletak di pulau jawa .apa kalimat opini tersebut?",
+      "url": "https://brainly.co.id/tugas/55465542",
+      "snippet": "* Opini positif: Jakarta sebagai ibukota Indonesia adalah pilihan yang strategis karena posisinya yang sentral di Pulau Jawa. * Opini negatif: ...",
+      "siteName": "brainly.co.id",
+      "date": "Aug 7, 2024"
+    },
+    {
+      "title": "Pakar Tata Negara: Jakarta ibu kota Indonesia, sampai Keppres IKN diterbitkan",
+      "url": "https://kaltim.antaranews.com/berita/261701/pakar-tata-negara-jakarta-ibu-kota-indonesia-sampai-keppres-ikn-diterbitkan",
+      "snippet": "uji materiel UU Nomor 3 Tahun 2022 tentang Ibu Kota Negara sebagaimana telah diubah dengan UU Nomor 21 Tahun 2023. Sidang pengucapan putusan Nomor 71/PUU-XXIV/2026 digelar di Jakarta, Selasa (12/5).",
+      "siteName": "kaltim.antaranews.com",
+      "date": "2026-05-16T09:57:52Z"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "ev-1-0",
+      "url": "https://www.jakarta.go.id/sejarah-jakarta",
+      "title": "Sejarah Jakarta",
+      "quote": "Jakarta bermula dari pelabuhan kecil di estuari sungai Ciliwung sekitar 500 tahun yang lalu.",
+      "via": "fetch",
+      "fetchedAt": "2026-12-03T09:14:42.335Z"
+    },
+    {
+      "id": "ev-1-1",
+      "url": "https://www.jakarta.go.id/sejarah-jakarta",
+      "title": "Sejarah Jakarta",
+      "quote": "Since it, Prince Fatahillah changed the name of Sunda Kalapa to Jayakarta.",
+      "via": "fetch",
+      "fetchedAt": "2026-12-03T09:14:42.335Z"
+    },
+    {
+      "id": "ev-1-2",
+      "url": "https://www.jakarta.go.id/sejarah-jakarta",
+      "title": "Sejarah Jakarta",
+      "quote": "Since the independence proclamation of Republic of Indonesia in 1945, Jakarta became the center of politics and government in the early days of independence.",
+      "via": "fetch",
+      "fetchedAt": "2026-12-03T09:14:42.335Z"
+    },
+    {
+      "id": "ev-2-3",
+      "url": "https://mataram.antaranews.com/berita/69118/masih-layakkah-jakarta-menjadi-ibu-kota-negara",
+      "title": "Masih layakkah Jakarta menjadi ibu kota negara?",
+      "quote": "Daerah Khusus Ibukota Jakarta (DKI Jakarta) adalah ibu kota negara dan menjadi kota terbesar di Indonesia.",
+      "via": "fetch",
+      "fetchedAt": "2026-12-03T09:14:45.543Z"
+    },
+    {
+      "id": "ev-2-4",
+      "url": "https://mataram.antaranews.com/berita/69118/masih-layakkah-jakarta-menjadi-ibu-kota-negara",
+      "title": "Masih layakkah Jakarta menjadi ibu kota negara?",
+      "quote": "Sejak keadaan mulai normal, setelah Belanda mengakui kedaulatan Indonesia pada tahun 1949, ibukota \"balik pulang\" dengan ditandai kembalinya roda pemerintahan ke Jakarta.",
+      "via": "fetch",
+      "fetchedAt": "2026-12-03T09:14:45.543Z"
+    },
+    {
+      "id": "ev-2-5",
+      "url": "https://mataram.antaranews.com/berita/69118/masih-layakkah-jakarta-menjadi-ibu-kota-negara",
+      "title": "Masih layakkah Jakarta menjadi ibu kota negara?",
+      "quote": "Dengan statusnya sebagai pusat pemerintahan Indonesia dan ditambah daya tarik Jakarta yang luar biasa, maka terjadilah urbanisasi masif dari berbagai wilayah Indonesia",
+      "via": "fetch",
+      "fetchedAt": "2026-12-03T09:14:45.543Z"
+    },
+    {
+      "id": "ev-3-6",
+      "url": "https://id.wikipedia.org/wiki/Daerah_Khusus_Ibukota_Jakarta",
+      "title": "Daerah Khusus Ibukota Jakarta - Wikipedia bahasa Indonesia, ensiklopedia bebas",
+      "quote": "**Jakarta**, secara resmi bernama **Daerah Khusus Ibukota Jakarta** atau **DKI Jakarta**, sebelumnya dikenal sebagai Batavia, adalah ibu kota Indonesia dan sekaligus daerah otonom setingkat provinsi.[10]",
+      "via": "fetch",
+      "fetchedAt": "2026-12-03T09:14:51.589Z"
+    },
+    {
+      "id": "ev-3-7",
+      "url": "https://id.wikipedia.org/wiki/Daerah_Khusus_Ibukota_Jakarta",
+      "title": "Daerah Khusus Ibukota Jakarta - Wikipedia bahasa Indonesia, ensiklopedia bebas",
+      "quote": "Secara *de facto*, Jakarta Pusat menjadi pusat pemerintahan bagi negara Republik Indonesia. Secara *de jure*, DKI Jakarta tidak memiliki ibu kota.",
+      "via": "fetch",
+      "fetchedAt": "2026-12-03T09:14:51.589Z"
+    }
+  ],
+  "skeptic": {
+    "challenges": [
+      {
+        "point": "Bukti yang dikumpulkan tidak memuat sumber hukum primer (UU/Perpres) yang menetapkan status ibu kota; sebagian besar hanya sejarah dan pernyataan naratif, bukan dasar yuridis yang berlaku saat ini.",
+        "severity": "tinggi"
+      },
+      {
+        "point": "ev-3-7 secara eksplisit menyatakan 'secara de jure, DKI Jakarta tidak memiliki ibu kota' dan hanya 'de facto' menjadi pusat pemerintahan — ini melemahkan klaim normatif bahwa Jakarta 'adalah' ibu kota secara hukum.",
+        "severity": "tinggi"
+      },
+      {
+        "point": "ev-2-3 dan ev-3-6 berasal dari artikel berita/ensiklopedia yang bisa jadi sudah usang dan tidak mencerminkan perubahan status setelah UU IKN (UU No. 3/2022) yang memindahkan ibu kota ke Nusantara.",
+        "severity": "tinggi"
+      },
+      {
+        "point": "ev-1-2 hanya menyebut Jakarta 'menjadi pusat politik dan pemerintahan pada awal kemerdekaan' — ini pernyataan historis, bukan penetapan status ibu kota yang berlaku sekarang.",
+        "severity": "sedang"
+      },
+      {
+        "point": "Tidak ada bukti yang menyebut tanggal/versi dokumen, sehingga tidak jelas apakah klaim merujuk status sebelum atau sesudah pemindahan ibu kota; klaim tanpa kualifikasi waktu menjadi ambigu.",
+        "severity": "sedang"
+      },
+      {
+        "point": "Wikipedia (ev-3-6) bukan sumber otoritatif dan dapat diedit; mengandalkannya sebagai bukti utama status hukum lemah.",
+        "severity": "sedang"
+      },
+      {
+        "point": "ev-1-0 dan ev-1-1 hanya tentang asal-usul nama dan pelabuhan, tidak relevan mendukung status ibu kota saat ini.",
+        "severity": "rendah"
+      }
+    ],
+    "alternativeExplanations": [
+      "Jakarta adalah bekas ibu kota / pusat pemerintahan de facto, sementara ibu kota de jure telah dipindahkan ke Nusantara berdasarkan UU IKN.",
+      "Jakarta tetap menjadi pusat ekonomi dan bisnis nasional meski status politik ibu kota berubah — sehingga orang sering keliru menyamakan pusat ekonomi dengan ibu kota.",
+      "Status 'ibu kota' bersifat dinamis dan bergantung pada kerangka waktu; klaim benar untuk periode historis tertentu tetapi tidak untuk periode setelah 2022/2024."
+    ],
+    "missingEvidence": [
+      "Teks UU No. 29/2007 tentang Pemerintahan Provinsi DKI Jakarta sebagai ibu kota NKRI.",
+      "Teks UU No. 3/2022 tentang Ibu Kota Negara (IKN) dan perubahannya, termasuk ketentuan peralihan status Jakarta.",
+      "Perpres/Keppres yang menetapkan tanggal efektif pemindahan ibu kota ke Nusantara.",
+      "Sumber resmi pemerintah (Setneg, Kemenkumham) yang menyatakan status hukum Jakarta saat ini.",
+      "Klarifikasi periode waktu yang dimaksud klaim (sebelum atau sesudah UU IKN)."
+    ]
+  },
+  "verdict": {
+    "verdict": "BELUM TERBUKTI",
+    "confidence": 0.5,
+    "reasoning": "Klaim bahwa Jakarta adalah ibu kota Indonesia berdasarkan bukti yang tersedia, tetapi ada beberapa kekurangan dan tantangan dalam verifikasi klaim tersebut. \n\n**Kelemahan:**\n\n* **Tidak ada sumber hukum primer:** Bukti yang dikumpulkan tidak memuat UU/Perpres yang menetapkan status ibu kota secara resmi. Sebagian besar bukti adalah sejarah dan pernyataan naratif, bukan dasar yuridis yang berlaku saat ini.\n* **Status de jure:**  ev-3-7 secara eksplisit menyatakan 'secara de jure, DKI Jakarta tidak memiliki ibu kota' dan hanya 'de facto' menjadi pusat pemerintahan. Hal ini melemahkan klaim normatif bahwa Jakarta 'adalah' ibu kota secara hukum.\n* **Keusangan sumber:** ev-2-3 dan ev-3-6 berasal dari artikel berita/ensiklopedia yang bisa jadi sudah usang dan tidak mencerminkan perubahan status setelah UU IKN (UU No. 3/2022) yang memindahkan ibu kota ke Nusantara.\n* **Klaim ambigu:** ev-1-2 hanya menyebut Jakarta 'menjadi pusat politik dan pemerintahan pada awal kemerdekaan' — ini pernyataan historis, bukan penetapan status ibu kota yang berlaku sekarang.\n* **Tidak ada kualifikasi waktu:** Tidak ada bukti yang menyebut tanggal/versi dokumen, sehingga tidak jelas apakah klaim merujuk status sebelum atau sesudah pemindahan ibu kota; klaim tanpa kualifikasi waktu menjadi ambigu.\n* **Wikipedia bukan sumber otoritatif:** Wikipedia (ev-3-6) bukan sumber otoritatif dan dapat diedit; mengandalkannya sebagai bukti utama status hukum lemah.\n* **Klaim alternatif:** Penjelasan alternatif bahwa Jakarta adalah bekas ibu kota / pusat pemerintahan de facto, sementara ibu kota de jure telah dipindahkan ke Nusantara berdasarkan UU IKN.\n* **Klaim alternatif:** Penjelasan alternatif bahwa Jakarta tetap menjadi pusat ekonomi dan bisnis nasional meski status politik ibu kota berubah — sehingga orang sering keliru menyamakan pusat ekonomi dengan ibu kota.\n* **Status dinamis:** Status 'ibu kota' bersifat dinamis dan bergantung pada kerangka waktu; klaim benar untuk periode historis tertentu tetapi tidak untuk periode setelah 2022/2024.\n\n**Rekomendasi:**\n\n* Mencari bukti yang lebih kuat, seperti UU/Perpres yang menetapkan status ibu kota.\n* Mencari klarifikasi dari sumber resmi pemerintah (Setneg, Kemenkumham) yang menyatakan status hukum Jakarta saat ini.\n* Mencari klarifikasi periode waktu yang dimaksud klaim (sebelum atau sesudah UU IKN).",
+    "claims": [
+      {
+        "text": "Jakarta adalah ibu kota Indonesia",
+        "verdict": "BELUM TERBUKTI",
+        "evidenceIds": [
+          "ev-1-0",
+          "ev-1-1",
+          "ev-1-2",
+          "ev-2-3",
+          "ev-2-4",
+          "ev-2-5",
+          "ev-3-6",
+          "ev-3-7"
+        ]
+      }
+    ],
+    "droppedClaims": [
+      "Klaim: Jakarta adalah ibu kota Indonesia"
+    ]
+  }
+}

@@ -1,0 +1,217 @@
+{
+  "id": "71387497-972a-4caf-8285-3ee8fa17ac71",
+  "claim": "Foto buaya berenang di dekat toko kelontong saat banjir adalah asli",
+  "lang": "id",
+  "createdAt": "2026-12-03T09:10:35.102Z",
+  "status": "done",
+  "steps": [
+    {
+      "agent": "retriever",
+      "status": "done",
+      "startedAt": "2026-12-03T09:10:35.105Z",
+      "endedAt": "2026-12-03T09:10:41.251Z",
+      "ms": 6146,
+      "summary": "10 sumber dari 3 query (Foto buaya berenang di dekat toko kelontong saat banjir adalah asli | cek fakta Foto buaya berenang di dekat toko kelontong saat banjir adalah asli | hoaks Foto buaya berenang di dekat toko kelontong saat banjir adalah asli)"
+    },
+    {
+      "agent": "extractor",
+      "status": "done",
+      "startedAt": "2026-12-03T09:10:41.252Z",
+      "endedAt": "2026-12-03T09:11:10.365Z",
+      "ms": 29113,
+      "summary": "8 bukti (3 fetch OK, 1 diblokir, 3 fallback snippet)"
+    },
+    {
+      "agent": "skeptic",
+      "status": "done",
+      "startedAt": "2026-12-03T09:11:10.366Z",
+      "endedAt": "2026-12-03T09:12:07.360Z",
+      "ms": 56994,
+      "summary": "2 serangan, 1 penjelasan alternatif"
+    },
+    {
+      "agent": "judge",
+      "status": "done",
+      "startedAt": "2026-12-03T09:12:07.360Z",
+      "endedAt": "2026-12-03T09:13:12.582Z",
+      "ms": 65222,
+      "summary": "Verdict: SALAH (keyakinan 99%, 1 klaim berbukti, 0 dibuang)"
+    }
+  ],
+  "searchResults": [
+    {
+      "title": "Konten yang diklaim sebagai buaya berenang dekat",
+      "url": "https://www.facebook.com/KOMPAScom/posts/konten-yang-diklaim-sebagai-buaya-berenang-dekat-toko-kelontong-adalah-hoaks-dan/1767436872079086/",
+      "snippet": "Konten yang diklaim sebagai buaya berenang dekat toko kelontong adalah hoaks dan hasil rekayasa artificial intelligence (AI). Cek faktanya.",
+      "siteName": "www.facebook.com",
+      "date": "1 day ago"
+    },
+    {
+      "title": "HOAKS] Foto Buaya Berenang di Dekat Toko Kelontong ...",
+      "url": "https://www.kompas.com/cekfakta/read/2026/12/02/100100382/-hoaks-foto-buaya-berenang-di-dekat-toko-kelontong-saat-banjir",
+      "snippet": "Konten yang diklaim sebagai buaya berenang dekat toko kelontong adalah hoaks dan hasil rekayasa artificial intelligence (AI). Cek faktanya.",
+      "siteName": "www.kompas.com",
+      "date": "1 day ago"
+    },
+    {
+      "title": "Seorang pengendara mobil terkejut melihat hewan diduga ...",
+      "url": "https://www.facebook.com/OfficialiNews/videos/seorang-pengendara-mobil-terkejut-melihat-hewan-diduga-anak-hiu-berenang-di-teng/1822326329091952/",
+      "snippet": "Sosok hiu tersebut terlihat berenang tak nyaman di genangan air yang dangkal hingga menarik perhatian karena muncul jauh dari habitat aslinya.",
+      "siteName": "www.facebook.com",
+      "date": "3 weeks ago"
+    },
+    {
+      "title": "Unggahan video yang menampilkan seekor buaya masuk jalan raya saat banjir adalah ...",
+      "url": "https://www.instagram.com/p/Dfa78p8H3-v/",
+      "snippet": "",
+      "siteName": "www.instagram.com"
+    },
+    {
+      "title": "Crocodile digitally inserted into photograph of flooding in the Philippines",
+      "url": "https://factcheck.afp.com/doc.afp.com.9FH2KL",
+      "snippet": "The claim is false: the photo has been digitally altered to include an image of a crocodile. The original photo circulated online several months ...",
+      "siteName": "factcheck.afp.com",
+      "date": "Jul 27, 2021"
+    },
+    {
+      "title": "HOAKS] Foto Buaya Berenang di Dekat Toko Kelontong Saat Banjir",
+      "url": "https://www.kompas.com/cekfakta/image/2026/12/02/100100382/-hoaks-foto-buaya-berenang-di-dekat-toko-kelontong-saat-banjir",
+      "snippet": "Kompas.com - Berita Indonesia dan Dunia Terkini. Foto Buaya Berenang di Dekat Toko Kelontong Saat Banjir",
+      "siteName": "www.kompas.com",
+      "date": "1 day ago"
+    },
+    {
+      "title": "Heboh Foto Buaya Masuk Pemukiman Akibat Banjir di Bontang, Ternyata Hoax!",
+      "url": "https://mediakaltim.com/heboh-foto-buaya-masuk-pemukiman-akibat-banjir-di-bontang-ternyata-hoax/",
+      "snippet": "Amiluddin menyayangkan tersebarnya foto hoax tersebut karena dapat memicu ketakutan yang tidak perlu di kalangan warga. Menurutnya, menyebarkan ...",
+      "siteName": "mediakaltim.com",
+      "date": "Nov 5, 2024"
+    },
+    {
+      "title": "hoaks] - video buaya masuk rumah saat banjir di jakarta selatan pada juli 2025",
+      "url": "https://jalahoaks.jakarta.go.id/detail/Hoaks-Video-Buaya-Masuk-Rumah-Saat-Banjir-di-Jakarta-Selatan-Pada-Juli-2025",
+      "snippet": "Video di X diklaim sebagai video buaya masuk saat banjir melanda di Jakarta Selatan. Video itu beredar pada 7 Juli 2025 adalah tidak benar.",
+      "siteName": "jalahoaks.jakarta.go.id",
+      "date": "Jul 17, 2025"
+    },
+    {
+      "title": "HOAKS] Buaya Masuk Rumah di Bekasi saat Banjir",
+      "url": "https://tribratanews.polri.go.id/blog/none-22/hoaks-buaya-masuk-rumah-di-bekasi-saat-banjir-83798",
+      "snippet": "Namun faktanya, unggahan video tersebut adalah tidak benar atau hoaks. Melansir dari turnbackhoax.id, Selasa (4/2/25), Kepala Bidang Kedaruratan ...",
+      "siteName": "tribratanews.polri.go.id",
+      "date": "Feb 5, 2025"
+    },
+    {
+      "title": "Photo altered to add Australian croc to flooded home",
+      "url": "https://apnews.com/article/fact-check-crocodile-flood-florida-916069989043",
+      "snippet": "An image of a flooded room has been edited to add the crocodile. The original photo of the animal was taken by a nature cruise company in ...",
+      "siteName": "apnews.com",
+      "date": "Oct 3, 2022"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "ev-1",
+      "url": "https://www.facebook.com/KOMPAScom/posts/konten-yang-diklaim-sebagai-buaya-berenang-dekat-toko-kelontong-adalah-hoaks-dan/1767436872079086/",
+      "title": "Konten yang diklaim sebagai buaya berenang dekat",
+      "quote": "Konten yang diklaim sebagai buaya berenang dekat toko kelontong adalah hoaks dan hasil rekayasa artificial intelligence (AI). Cek faktanya.",
+      "via": "snippet",
+      "fetchedAt": "2026-12-03T09:10:52.071Z"
+    },
+    {
+      "id": "ev-2-1",
+      "url": "https://www.kompas.com/cekfakta/read/2026/12/02/100100382/-hoaks-foto-buaya-berenang-di-dekat-toko-kelontong-saat-banjir",
+      "title": "[HOAKS] Foto Buaya Berenang di Dekat Toko Kelontong Saat Banjir",
+      "quote": "Berdasarkan penelusuran Tim Cek Fakta Kompas.com, konten tersebut hoaks dan merupakan hasil rekayasa artificial intelligence (AI).",
+      "via": "fetch",
+      "fetchedAt": "2026-12-03T09:10:52.071Z"
+    },
+    {
+      "id": "ev-2-2",
+      "url": "https://www.kompas.com/cekfakta/read/2026/12/02/100100382/-hoaks-foto-buaya-berenang-di-dekat-toko-kelontong-saat-banjir",
+      "title": "[HOAKS] Foto Buaya Berenang di Dekat Toko Kelontong Saat Banjir",
+      "quote": "Penanda SynthID ditemukan pada gambar tersebut. Konten itu terdeteksi dihasilkan menggunakan model AI generatif dari OpenAI (ChatGPT).",
+      "via": "fetch",
+      "fetchedAt": "2026-12-03T09:10:52.071Z"
+    },
+    {
+      "id": "ev-2-3",
+      "url": "https://www.kompas.com/cekfakta/read/2026/12/02/100100382/-hoaks-foto-buaya-berenang-di-dekat-toko-kelontong-saat-banjir",
+      "title": "[HOAKS] Foto Buaya Berenang di Dekat Toko Kelontong Saat Banjir",
+      "quote": "Sementara itu, Hive Moderation mendeteksi bahwa probabilitas foto tersebut dihasilkan menggunakan AI generatif mencapai 98,9 persen.",
+      "via": "fetch",
+      "fetchedAt": "2026-12-03T09:10:52.071Z"
+    },
+    {
+      "id": "ev-3",
+      "url": "https://www.facebook.com/OfficialiNews/videos/seorang-pengendara-mobil-terkejut-melihat-hewan-diduga-anak-hiu-berenang-di-teng/1822326329091952/",
+      "title": "52K views · 137 reactions | Seorang pengendara mobil terkejut melihat hewan diduga anak hiu berenang di tengah banjir yang merendam jalanan Fort Pierce, Florida, Amerika Serikat.\n\nPenampakan tak biasa ini terjadi saat banjir menggenangi sejumlah ruas jalan Fort Pierce. \n\nSosok hiu tersebut terlihat berenang tak nyaman di genangan air yang dangkal hingga menarik perhatian karena muncul jauh dari habitat aslinya.\n\nBaca selengkapnya: https://inews.id/news \n\n#Viral #Banjir #Florida #Hiu #iNews \n\nCreator: AMR/AS \nVideo: Media Sosial | iNews",
+      "quote": "Polemik ijazah Jokowi–Gibran masih terus menjadi perbincangan hangat. Dokumen, foto, dan arsip kembali dipersoalkan, menimbulkan perdebatan tentang keaslian dan validitasnya. Namun lebih dari sekadar lembaran ijazah, isu ini menyentuh hal yang jauh lebih penting: transparansi, akuntabilitas, dan kepercayaan publik terhadap sosok pemimpin.\nPertanyaan besar pun muncul: di balik kontroversi ini, siap",
+      "via": "fetch",
+      "fetchedAt": "2026-12-03T09:10:56.257Z"
+    },
+    {
+      "id": "ev-4-5",
+      "url": "https://www.instagram.com/p/Dfa78p8H3-v/",
+      "title": "Cek Fakta Kompascom on Instagram: \"Unggahan video yang menampilkan seekor buaya masuk jalan raya saat banjir adalah hoaks ❌ dan merupakan hasil manipulasi AI 🤖.\n\n🔍Baca penelusuran selengkapnya dengan cara swipe ke kiri ya!🔔\n\n#infografik #carousel #buaya #aivideo #manipulasi #hoaks\"",
+      "quote": "Unggahan video yang menampilkan seekor buaya masuk jalan raya saat banjir adalah hoaks ❌ dan merupakan hasil manipulasi AI 🤖.",
+      "via": "fetch",
+      "fetchedAt": "2026-12-03T09:11:06.907Z"
+    },
+    {
+      "id": "ev-5",
+      "url": "https://factcheck.afp.com/doc.afp.com.9FH2KL",
+      "title": "Crocodile digitally inserted into photograph of flooding in the Philippines",
+      "quote": "The claim is false: the photo has been digitally altered to include an image of a crocodile. The original photo circulated online several months ...",
+      "via": "snippet",
+      "fetchedAt": "2026-12-03T09:11:10.365Z"
+    },
+    {
+      "id": "ev-6",
+      "url": "https://www.kompas.com/cekfakta/image/2026/12/02/100100382/-hoaks-foto-buaya-berenang-di-dekat-toko-kelontong-saat-banjir",
+      "title": "HOAKS] Foto Buaya Berenang di Dekat Toko Kelontong Saat Banjir",
+      "quote": "Kompas.com - Berita Indonesia dan Dunia Terkini. Foto Buaya Berenang di Dekat Toko Kelontong Saat Banjir",
+      "via": "snippet",
+      "fetchedAt": "2026-12-03T09:11:10.365Z"
+    }
+  ],
+  "skeptic": {
+    "challenges": [
+      {
+        "point": "Klaim foto asli",
+        "severity": "tinggi"
+      },
+      {
+        "point": "Klaim foto buaya berenang di dekat toko kelontong saat banjir",
+        "severity": "tinggi"
+      }
+    ],
+    "alternativeExplanations": [
+      "Foto tersebut adalah hasil rekayasa AI"
+    ],
+    "missingEvidence": [
+      "Bukti foto asli atau sumber foto asli"
+    ]
+  },
+  "verdict": {
+    "verdict": "SALAH",
+    "confidence": 0.99,
+    "reasoning": "Klaim foto asli ditolak karena bukti yang diberikan menunjukkan bahwa foto tersebut adalah hoaks dan hasil rekayasa AI. Bukti ini datang dari beberapa sumber, termasuk Kompas.com, yang mengonfirmasi bahwa foto tersebut adalah hoaks dan hasil rekayasa AI. Bukti ini juga supported oleh analisis dari Hive Moderation dan penelusuran Tim Cek Fakta Kompas.com. Selain itu, bukti dari AFP Fact Check juga menunjukkan bahwa foto tersebut telah dimanipulasi untuk termasuk gambar buaya. Oleh karena itu, klaim foto asli tidak dapat dibenarkan.",
+    "claims": [
+      {
+        "text": "Foto buaya berenang di dekat toko kelontong saat banjir adalah asli",
+        "verdict": "SALAH",
+        "evidenceIds": [
+          "ev-1",
+          "ev-2-1",
+          "ev-2-2",
+          "ev-2-3",
+          "ev-4-5",
+          "ev-5",
+          "ev-6"
+        ]
+      }
+    ],
+    "droppedClaims": []
+  }
+}

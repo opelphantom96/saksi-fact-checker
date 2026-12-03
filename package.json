@@ -1,0 +1,20 @@
+{
+  "name": "saksi",
+  "version": "0.1.0",
+  "description": "SAKSI — multi-agent fact-checker (Indonesia-first) for the Zyrelyx Global AI Hackathon. Retriever → Extractor → Skeptic → Judge, evidence-grounded verdicts.",
+  "private": true,
+  "license": "MIT",
+  "main": "dist/server.js",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsc && node dist/server.js",
+    "start": "node dist/server.js"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.4",
+    "typescript": "5.9"
+  }
+}
