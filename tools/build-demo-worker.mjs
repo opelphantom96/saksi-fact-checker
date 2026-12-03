@@ -5,7 +5,7 @@
 // that serves the recorded demo (no live execution, honestly labelled).
 // Usage: node tools/build-demo-worker.mjs [job-id ...]
 // Default job set: Day-3 tests (if present) + best Day 1-2 records.
-import { readFileSync, writeFileSync, existsSync } from "node:fs";
+import { readFileSync, writeFileSync, existsSync, readdirSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -20,9 +20,10 @@ const DEFAULT_IDS = [
 ];
 
 function loadJob(id) {
-  const p = join(ROOT, "evidence", "runs", `${id}.json`);
-  if (!existsSync(p)) return null;
-  return JSON.parse(readFileSync(p, "utf8"));
+  const dir = join(ROOT, "evidence", "runs");
+  const match = readdirSync(dir).find((f) => f.startsWith(id) && f.endsWith(".json"));
+  if (!match) return null;
+  return JSON.parse(readFileSync(join(dir, match), "utf8"));
 }
 
 function main() {

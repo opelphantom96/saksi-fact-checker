@@ -1,0 +1,244 @@
+{
+  "id": "c758b34b-fdd8-4bb2-abe3-178962c45555",
+  "claim": "Sukarno adalah presiden pertama Indonesia",
+  "lang": "id",
+  "createdAt": "2026-12-03T22:04:34.632Z",
+  "status": "done",
+  "steps": [
+    {
+      "agent": "retriever",
+      "status": "done",
+      "startedAt": "2026-12-03T22:04:34.642Z",
+      "endedAt": "2026-12-03T22:04:41.938Z",
+      "ms": 7296,
+      "summary": "10 sumber dari 3 query (Sukarno adalah presiden pertama Indonesia | cek fakta Sukarno adalah presiden pertama Indonesia | hoaks Sukarno adalah presiden pertama Indonesia)"
+    },
+    {
+      "agent": "extractor",
+      "status": "done",
+      "startedAt": "2026-12-03T22:04:41.946Z",
+      "endedAt": "2026-12-03T22:04:54.921Z",
+      "ms": 12975,
+      "summary": "8 bukti (2 fetch OK, 2 diblokir, 3 fallback snippet; lane tokenlab)"
+    },
+    {
+      "agent": "skeptic",
+      "status": "done",
+      "startedAt": "2026-12-03T22:04:54.931Z",
+      "endedAt": "2026-12-03T22:04:59.577Z",
+      "ms": 4646,
+      "summary": "4 serangan, 2 penjelasan alternatif (lane upstage)"
+    },
+    {
+      "agent": "judge",
+      "status": "done",
+      "startedAt": "2026-12-03T22:04:59.585Z",
+      "endedAt": "2026-12-03T22:05:30.217Z",
+      "ms": 30632,
+      "summary": "Verdict: BENAR (keyakinan 97%, 3 klaim berbukti, 2 dibuang; lane tokenlab, retry output kosong)"
+    }
+  ],
+  "searchResults": [
+    {
+      "title": "Sukarno - Ensiklopedia",
+      "url": "https://esi.kemenbud.go.id/wiki/Sukarno",
+      "snippet": "Sukarno adalah presiden pertama Republik Indonesia dan Bapak Proklamator Indonesia. Ia lahir pada 6 Juni 1901, dari rahim seorang ibu keturunan bangsawan dari Singaraja, Bali bernama Ida Ayu Nyoman",
+      "siteName": "esi.kemenbud.go.id"
+    },
+    {
+      "title": "Soekarno",
+      "url": "https://artsandculture.google.com/entity/m01fvm_?hl=id",
+      "snippet": "Sukarno was an Indonesian statesman, politician, nationalist and revolutionary who was the first president of Indonesia, serving from 1945 to 1967.",
+      "siteName": "artsandculture.google.com"
+    },
+    {
+      "title": "Sukarno",
+      "url": "https://en.wikipedia.org/wiki/Sukarno",
+      "snippet": "Sukarno was an Indonesian politician, activist, and revolutionary who served as the first president of Indonesia from 1945 to 1967. Sukarno.",
+      "siteName": "en.wikipedia.org"
+    },
+    {
+      "title": "Sukarno | Indonesian Nationalist & 1st President of Indonesia",
+      "url": "https://www.britannica.com/biography/Sukarno",
+      "snippet": "Sukarno was the leader of Indonesia's independence movement and its first president, serving from 1949 to 1966. Born in 1901, he was ...",
+      "siteName": "www.britannica.com",
+      "date": "Oct 11, 2026"
+    },
+    {
+      "title": "Pusat Studi Arsip Statis Kepresidenan",
+      "url": "https://pusdipres.anri.go.id/presidenpedia",
+      "snippet": "| Presiden pertama Republik Indonesia, Soekarno yang biasa dipanggil Bung Karno, lahir di Surabaya, Jawa Timur, 6 Juni 1901 dan meninggal di Jakarta, 21 Juni 1970. Ayahnya bernama Raden Soekemi",
+      "siteName": "pusdipres.anri.go.id"
+    },
+    {
+      "title": "360 – Informasi Presiden | Museum Kepresidenan Republik Indonesia",
+      "url": "https://museumkepresidenan.id/360-informasi-presiden",
+      "snippet": "Megawati merupakan anak kedua dari presiden pertama Republik Indonesia, Ir. Sukarno. Megawati Soekarnoputri ini memulai pendidikannya, dari SD hingga SMA di Perguruan Cikini, Jakarta. Sementara, ia",
+      "siteName": "museumkepresidenan.id"
+    },
+    {
+      "title": "Presiden Pertama RI: Soekarno - Kompaspedia - Kompas.id",
+      "url": "https://kompaspedia.kompas.id/baca/profil/tokoh/soekarno",
+      "snippet": "Soekarno dikenal sebagai Bapak Proklamator Republik Indonesia dan Presiden Pertama Negara Kesatuan Republik Indonesia periode 1945—1967.",
+      "siteName": "kompaspedia.kompas.id",
+      "date": "Aug 17, 2021"
+    },
+    {
+      "title": "Kapan Soekarno Resmi jadi Presiden? Ini Sejarah dan Alasannya",
+      "url": "https://kompas.com/stori/read/2025/08/17/090000479/kapan-soekarno-resmi-jadi-presiden-ini-sejarah-dan-alasannya",
+      "snippet": "Persiapan Kemerdekaan Indonesia (PPKI) menggelar sidang pertama.\nDari sidang inilah, Soekarno ditetapkan sebagai Presiden pertama Republik Indonesia pada 18 Agustus 1945, sementara Mohammad",
+      "siteName": "kompas.com",
+      "date": "2025-08-17T02:00:00Z"
+    },
+    {
+      "title": "Profil Singkat Ir. Soekarno, Presiden Pertama Republik Indonesia",
+      "url": "https://www.youtube.com/watch?v=FULev6SpR5U",
+      "snippet": "KOMPAS.TV - Presiden pertama Republik Indonesia, Ir. Soekarno atau Bung Karno, adalah sosok yang banyak dikagumi. Lahir di Surabaya, 6 Juni ...",
+      "siteName": "www.youtube.com"
+    },
+    {
+      "title": "Nama-nama Presiden RI beserta profil singkatnya",
+      "url": "https://antaranews.com/berita/4381582/nama-nama-presiden-ri-beserta-profil-singkatnya",
+      "snippet": "di\n\nIr. Soekarno, yang dikenal dengan sebutan Bung Karno, merupakan Presiden pertama Republik Indonesia. Ia lahir di Surabaya pada 6 Juni 1901 dan wafat pada 21 Juni 1970 di Jakarta.",
+      "siteName": "antaranews.com",
+      "date": "2024-10-07T10:30:50Z"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "ev-1",
+      "url": "https://esi.kemenbud.go.id/wiki/Sukarno",
+      "title": "Sukarno - Ensiklopedia",
+      "quote": "Sukarno adalah presiden pertama Republik Indonesia dan Bapak Proklamator Indonesia. Ia lahir pada 6 Juni 1901, dari rahim seorang ibu keturunan bangsawan dari Singaraja, Bali bernama Ida Ayu Nyoman",
+      "via": "snippet",
+      "fetchedAt": "2026-12-03T22:04:54.921Z"
+    },
+    {
+      "id": "ev-2-1",
+      "url": "https://artsandculture.google.com/entity/m01fvm_?hl=id",
+      "title": "Soekarno - Google Arts & Culture",
+      "quote": "Sukarno was an Indonesian statesman, politician, nationalist and revolutionary who was the first president of Indonesia, serving from 1945 to 1967.",
+      "via": "fetch",
+      "fetchedAt": "2026-12-03T22:04:54.921Z"
+    },
+    {
+      "id": "ev-2-2",
+      "url": "https://artsandculture.google.com/entity/m01fvm_?hl=id",
+      "title": "Soekarno - Google Arts & Culture",
+      "quote": "Upon Japanese surrender, Sukarno and Mohammad Hatta declared Indonesian independence on 17 August 1945, and Sukarno was appointed as its president.",
+      "via": "fetch",
+      "fetchedAt": "2026-12-03T22:04:54.921Z"
+    },
+    {
+      "id": "ev-3-3",
+      "url": "https://en.wikipedia.org/wiki/Sukarno",
+      "title": "Sukarno - Wikipedia",
+      "quote": "Sukarno[d] (born Koesno Sosrodihardjo;[e] 6 June 1901 – 21 June 1970)[5] was an Indonesian politician, activist, and revolutionary who served as the first president of Indonesia from 1945 to 1967.",
+      "via": "fetch",
+      "fetchedAt": "2026-12-03T22:04:54.921Z"
+    },
+    {
+      "id": "ev-3-4",
+      "url": "https://en.wikipedia.org/wiki/Sukarno",
+      "title": "Sukarno - Wikipedia",
+      "quote": "1st President of Indonesia",
+      "via": "fetch",
+      "fetchedAt": "2026-12-03T22:04:54.921Z"
+    },
+    {
+      "id": "ev-3-5",
+      "url": "https://en.wikipedia.org/wiki/Sukarno",
+      "title": "Sukarno - Wikipedia",
+      "quote": "Upon Japanese surrender, Sukarno and Mohammad Hatta declared Indonesian independence on 17 August 1945, and Sukarno was appointed president.",
+      "via": "fetch",
+      "fetchedAt": "2026-12-03T22:04:54.921Z"
+    },
+    {
+      "id": "ev-4",
+      "url": "https://www.britannica.com/biography/Sukarno",
+      "title": "Sukarno | Indonesian Nationalist & 1st President of Indonesia",
+      "quote": "Sukarno was the leader of Indonesia's independence movement and its first president, serving from 1949 to 1966. Born in 1901, he was ...",
+      "via": "snippet",
+      "fetchedAt": "2026-12-03T22:04:54.921Z"
+    },
+    {
+      "id": "ev-5",
+      "url": "https://pusdipres.anri.go.id/presidenpedia",
+      "title": "Pusat Studi Arsip Statis Kepresidenan",
+      "quote": "| Presiden pertama Republik Indonesia, Soekarno yang biasa dipanggil Bung Karno, lahir di Surabaya, Jawa Timur, 6 Juni 1901 dan meninggal di Jakarta, 21 Juni 1970. Ayahnya bernama Raden Soekemi",
+      "via": "snippet",
+      "fetchedAt": "2026-12-03T22:04:54.921Z"
+    }
+  ],
+  "skeptic": {
+    "lane": "upstage",
+    "challenges": [
+      {
+        "point": "Klaim ini tampak sederhana tetapi sumber-sumbernya tidak sepenuhnya konsisten tentang periode kepresidenan: Britannica menyebut 1949–1966, sedangkan Google Arts & Culture dan Wikipedia menyebut 1945–1967, sehingga perlu diperjelas definisi 'presiden pertama' dan status kekuasaan pasca-kemerdekaan serta pasca-penyerahan kedaulatan.",
+        "severity": "sedang"
+      },
+      {
+        "point": "Sebagian bukti bersifat historis dan deskriptif, tetapi tidak ada dokumen primer seperti teks keputusan pembentukan presiden, peraturan pelaksanaan, atau rekaman resmi yang memuat penunjukan Soekarno sebagai presiden pertama, sehingga kesimpulan masih bergantung pada sumber sekunder dan ensiklopedia.",
+        "severity": "sedang"
+      },
+      {
+        "point": "Ada potensi tumpang tindih peran antara Soekarno sebagai presiden proklamasi 1945 dan posisi resmi setelah pengakuan kedaulatan 1949, sehingga klaim 'presiden pertama' bisa menjadi terlalu ringkas tanpa menjelaskan perbedaan status kelembagaan antar periode.",
+        "severity": "sedang"
+      },
+      {
+        "point": "Kutipan dari Pusat Studi Arsip Statis Kepresidenan dan ensiklopedia pemerintah memang mendukung klaim, tetapi kutipan yang diberikan tidak menunjukkan tanggal akses, versi halaman, atau keterkaitan dokumen arsip konkret, sehingga keterlacakan bukti masih lemah.",
+        "severity": "rendah"
+      }
+    ],
+    "alternativeExplanations": [
+      "Jika 'presiden pertama' ditafsirkan sebagai pemegang jabatan resmi dalam negara berdaulat penuh, maka periode 1949–1966 bisa lebih relevan daripada periode 1945–1949 yang status kelembagaannya lebih kompleks.",
+      "Jika yang dimaksud adalah pemimpin proklamasi dan penyelenggara awal kedaulatan, maka Soekarno tetap kandidat terkuat, tetapi klaim itu perlu dibedakan dari jabatan presiden dalam arti konstitusional formal."
+    ],
+    "missingEvidence": [
+      "Teks atau salinan dokumen resmi yang menetapkan Soekarno sebagai presiden pertama, termasuk dasar hukum pelantikan dan batas masa jabatan.",
+      "Rincian konstitusi atau keputusan yang mengatur status presiden pada 1945, 1949, dan periode transisi agar kesenjangan tanggal antarsumber dapat diselesaikan.",
+      "Sumber arsip primer atau catatan resmi pemerintah yang memuat penunjukan, pelantikan, dan berakhirnya kekuasaan presiden Soekarno."
+    ]
+  },
+  "verdict": {
+    "verdict": "BENAR",
+    "confidence": 0.97,
+    "reasoning": "Klaim bahwa Sukarno adalah presiden pertama Indonesia didukung secara eksplisit dan konsisten oleh beberapa sumber sekunder kredibel yang diberikan. Ensiklopedia Kemenbud menyatakan 'Sukarno adalah presiden pertama Republik Indonesia'. Google Arts & Culture menyebutnya 'the first president of Indonesia' dan menyatakan ia diangkat sebagai presiden setelah proklamasi 17 Agustus 1945. Wikipedia menyebut ia 'served as the first president of Indonesia from 1945 to 1967' dan mencantumkan '1st President of Indonesia'. Britannica juga menyebutnya 'its first president'. Pusat Studi Arsip Statis Kepresidenan menyebut 'Presiden pertama Republik Indonesia, Soekarno'. Serangan Skeptic mengenai perbedaan rentang tanggal (1949–1966 vs 1945–1967) tidak membantah inti klaim bahwa Sukarno adalah presiden pertama; perbedaan itu hanya menyangkut periodisasi dan tidak mengubah status 'presiden pertama'. Skeptic juga menuntut dokumen primer, tetapi standar bukti yang diberikan adalah bukti yang tersedia, dan bukti yang ada cukup untuk memutuskan klaim ini. Tidak ada bukti yang diberikan yang menyatakan orang lain sebagai presiden pertama Indonesia.",
+    "claims": [
+      {
+        "text": "Sukarno adalah presiden pertama Republik Indonesia.",
+        "verdict": "BENAR",
+        "evidenceIds": [
+          "ev-1",
+          "ev-2-1",
+          "ev-3-3",
+          "ev-3-4",
+          "ev-4",
+          "ev-5"
+        ]
+      },
+      {
+        "text": "Sukarno diangkat sebagai presiden setelah proklamasi kemerdekaan 17 Agustus 1945.",
+        "verdict": "BENAR",
+        "evidenceIds": [
+          "ev-2-2",
+          "ev-3-5"
+        ]
+      },
+      {
+        "text": "Sukarno menjabat sebagai presiden Indonesia pada periode sekitar 1945–1967 menurut beberapa sumber.",
+        "verdict": "BENAR",
+        "evidenceIds": [
+          "ev-2-1",
+          "ev-3-3"
+        ]
+      }
+    ],
+    "droppedClaims": [
+      "Perbedaan rentang tanggal 1949–1966 versus 1945–1967 membantah klaim presiden pertama.",
+      "Klaim 'presiden pertama' tidak dapat diputuskan tanpa dokumen primer pelantikan."
+    ],
+    "lane": "tokenlab",
+    "retried": true
+  }
+}
