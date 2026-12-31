@@ -1,39 +1,43 @@
-// Free model lanes for SAKSI — written 2026-12-03.
+// Free model lanes for SAKSI — written 2026-12-03, lanes refreshed 2026-12-31.
 // Every lane is invoked through the connector helper CLIs (they resolve the
 // credential from the Secure Vault via dynamic_credentials). No key ever
 // appears in code, env, or logs.
 //
-// Lanes (only free + verified alive — see DAY1-REPORT.md):
-//   tokenlab   TokenLab DeepSeek-V4.1-Flash  (Judge + Extractor, primary)
-//   cloudflare Cloudflare Workers AI GLM-4.7-Flash (Skeptic, primary)
+// Lanes (only free + verified alive):
+//   freemodel  FreeModel deepseek-v4.1-flash-1017 (Judge + Extractor, primary;
+//              same DeepSeek-V4.1-Flash family as the old TokenLab lane,
+//              re-verified alive 2026-12-31: extractor 5.6s, judge 3/4)
+//   cloudflare Cloudflare Workers AI GLM-4.7-Flash (backup)
 //   cohere     Cohere command-r7b-12-2024   (backup)
-//   upstage    Upstage solar-mini4           (backup)
-// DEAD — never call: Samp Team, FreeModel, GitHub Models, SambaNova.
+//   upstage    Upstage solar-mini4           (Skeptic primary, backup elsewhere)
+// DEAD — never call: TokenLab (access expired 2026-12-18), Samp Team,
+// GitHub Models, SambaNova. Z.ai GLM-4.7-Flash was overloaded (error 1305,
+// 4/5 calls) on 2026-12-31, so it is not a primary lane.
 
 import { spawn } from "node:child_process";
 
 const HOME = process.env.HOME ?? "/home/hatch";
 const BIN = `${HOME}/workspace/custom-connectors`;
 
-export type Lane = "tokenlab" | "cloudflare" | "cohere" | "upstage";
+export type Lane = "freemodel" | "cloudflare" | "cohere" | "upstage";
 
 interface LaneSpec {
   helper: string;
   args: (maxTokens: number, temperature: number) => string[];
-  /** Timeout in ms. TokenLab decodes slowly (~2-9.5 tok/s), so it gets more. */
+  /** Timeout in ms. */
   timeoutMs: number;
 }
 
 const LANES: Record<Lane, LaneSpec> = {
-  tokenlab: {
-    helper: `${BIN}/custom.amd-tokenlab/bin/tokenlab.py`,
+  freemodel: {
+    helper: `${BIN}/custom.freemodel/bin/freemodel.py`,
     args: (maxTokens, temperature) => [
       "chat",
-      "--model", "DeepSeek-V4.1-Flash",
+      "--model", "deepseek-v4.1-flash-1017",
       "--max-tokens", String(maxTokens),
       "--temperature", String(temperature),
     ],
-    timeoutMs: 300_000,
+    timeoutMs: 180_000,
   },
   cloudflare: {
     helper: `${BIN}/custom.cloudflare/bin/workers-ai.py`,
