@@ -24,19 +24,31 @@ Klaim ──▶ [1 Retriever] ──▶ [2 Extractor] ──▶ [3 Skeptic] ─�
 - **Evidence graph** — every piece of evidence is `{source URL, title, quote,
   via: fetch|snippet}` and every verdict claim links to it.
 - **Split validation** — the Skeptic runs on a different model family
-  (Upstage solar-mini4) from the Judge (TokenLab DeepSeek), so the attack is an
+  (Upstage solar-mini4) from the Judge (FreeModel DeepSeek), so the attack is an
   independent check.
 
 ## Free model lanes (no paid models, no card)
 
 | Role | Primary | Backup |
 |---|---|---|
-| Judge + Extractor | TokenLab **DeepSeek-V4.1-Flash** | Cohere command-r7b, Upstage solar-mini4 |
-| Skeptic | Upstage **solar-mini4** (sejak Hari 2: secepat Cohere, setajam GLM) | TokenLab, Cloudflare GLM-4.7-Flash |
+| Judge + Extractor | FreeModel **deepseek-v4.1-flash-1017** | Cohere command-r7b, Upstage solar-mini4 |
+| Skeptic | Upstage **solar-mini4** (sejak Hari 2: secepat Cohere, setajam GLM) | FreeModel DeepSeek, Cohere command-r7b |
 
 Retrieval: **TinyFish** (search + fetch) — the only retrieval lane (Tavily has no key).
 Fetch is often bot-blocked on Indonesian news sites; the Extractor falls back
 to the search snippet as evidence instead of failing the job.
+
+Lane refresh 2026-12-31: the old TokenLab lane expired 2026-12-18, so Judge +
+Extractor now run on FreeModel `deepseek-v4.1-flash-1017` (same
+DeepSeek-V4.1-Flash family, split validation vs the Upstage Skeptic unchanged).
+Fresh lane test that day (fixture evidence, Judge/Extractor formats):
+Extractor OK in 5.6s (1 verbatim quote); Judge 3/4 verdicts matched expected
+(air mendidih 100°C → BENAR 8.7s, bumi datar → SALAH 10.7s, klaim tanpa bukti
+relevan → BELUM TERBUKTI 11.5s); one mismatch — a "demo still online" claim
+with HTTP-status fixture evidence returned SALAH vs expected BENAR (14.6s).
+Z.ai GLM-4.7-Flash was overloaded that day (error 1305 on 4/5 calls), so it
+is not used as a primary lane. The public demo is a recording of 9 real jobs,
+not a live checker.
 
 ## Run it
 
@@ -86,5 +98,5 @@ retrieved evidence; nothing in a verdict is asserted without a cited source.
 ## Credits
 
 - Retrieval: TinyFish
-- Models: AMD TokenLab (DeepSeek-V4.1-Flash), Cloudflare Workers AI (GLM-4.7-Flash),
+- Models: FreeModel (deepseek-v4.1-flash-1017), Cloudflare Workers AI (GLM-4.7-Flash),
   Cohere, Upstage — all free tiers.
