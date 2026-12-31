@@ -11,8 +11,8 @@ import type { Evidence, SearchResult } from "../types";
 
 const MAX_FETCH_URLS = 4;
 const MAX_TEXT_CHARS = 6000;
-/** One extraction call may not hold the whole step hostage: TokenLab
- *  stalls to ~70s under load (day 2, Jakarta run). Past 30s the call is
+/** One extraction call may not hold the whole step hostage: the model lane
+ *  can stall to ~70s under load (day 2, Jakarta run). Past 30s the call is
  *  abandoned and the assembly below falls back to a trimmed passage —
  *  the same fallback as a failed extraction, so verdict logic is
  *  untouched. The orphaned helper process exits on its own. */
@@ -52,7 +52,7 @@ async function extractQuotesFromText(
     "Jika tidak ada kalimat relevan, jawab {\"quotes\": []}.";
   const prompt =
     `Klaim: ${claim}\nJudul artikel: ${title}\n\nTeks artikel (dipotong):\n${text.slice(0, MAX_TEXT_CHARS)}`;
-  const res = await callModel(["tokenlab", "cohere", "upstage"], system, prompt, 512, 0.1);
+  const res = await callModel(["freemodel", "cohere", "upstage"], system, prompt, 512, 0.1);
   const parsed = extractJson<{ quotes?: ExtractedQuote[] }>(res.text);
   return {
     lane: res.lane,

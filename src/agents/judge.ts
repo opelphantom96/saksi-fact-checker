@@ -57,7 +57,7 @@ async function callJudgeOnce(
   prompt: string,
 ): Promise<{ parsed: RawJudge; lane: Lane }> {
   const res = await callModel(
-    ["tokenlab", "cohere", "upstage"],
+    ["freemodel", "cohere", "upstage"],
     system,
     prompt, 1024, 0.1,
   );

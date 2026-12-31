@@ -2,15 +2,17 @@
 // Attacks the claim against the gathered evidence: finds weak points,
 // alternative explanations, and missing evidence. Runs on a DIFFERENT
 // model family (Upstage solar-mini4, day 2 default) from the Judge
-// (TokenLab DeepSeek) so the challenge is an independent check, not the
+// (FreeModel DeepSeek) so the challenge is an independent check, not the
 // same model agreeing with itself.
 //
 // Day 2: the lane chain is configurable via SAKSI_SKEPTIC_LANES
-// (comma-separated, default "upstage,tokenlab,cloudflare"). Lane probes
+// (comma-separated, default "upstage,freemodel,cohere"). Lane probes
 // 4 Des, same prompt, ~600 chars of output:
 //   cloudflare GLM  38.5s — burns ~1100 of its 1024-token budget on
 //     reasoning before answering; once returned EMPTY text at the 1024 cap.
-//   tokenlab DeepSeek 5.7s — but same family as the Judge, fallback only.
+//   tokenlab DeepSeek 5.7s (lane dead 2026-12-18; replaced 2026-12-31 by
+//     FreeModel deepseek-v4.1-flash-1017, same family as the Judge,
+//     fallback only).
 //   cohere 2.9s — fast, but challenges are fragments/restatements and it
 //     missed the IKN/Nusantara counter-argument on the Jakarta claim
 //     (verdict flipped to BENAR 0.95; sharpened prompt helped the shape
@@ -20,17 +22,17 @@
 // Upstage is the default primary (still a different family from the
 // DeepSeek Judge, so the challenge stays independent); the A/B data is
 // in DAY2-REPORT.md. If its $10 signup credit ever exhausts (402),
-// the chain falls back to tokenlab, then cloudflare.
+// the chain falls back to freemodel, then cohere.
 
 import { callModel, extractJson, type Lane } from "../models";
 import type { Evidence, SkepticOutput } from "../types";
 
 function skepticLanes(): Lane[] {
   const raw = (process.env.SAKSI_SKEPTIC_LANES ?? "").trim();
-  if (!raw) return ["upstage", "tokenlab", "cloudflare"];
-  const valid = new Set(["tokenlab", "cloudflare", "cohere", "upstage"]);
+  if (!raw) return ["upstage", "freemodel", "cohere"];
+  const valid = new Set(["freemodel", "cloudflare", "cohere", "upstage"]);
   const lanes = raw.split(",").map((s) => s.trim()).filter((s) => valid.has(s)) as Lane[];
-  return lanes.length > 0 ? lanes : ["upstage", "tokenlab", "cloudflare"];
+  return lanes.length > 0 ? lanes : ["upstage", "freemodel", "cohere"];
 }
 
 export async function runSkeptic(
